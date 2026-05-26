@@ -103,7 +103,7 @@ class Plan:
         Returns:
             A list of all plans in the supplied project.
         """
-        return _convert_plans(_list_plans(include_deleted=include_deleted, type=core_plan.Plan))
+        pass
 
     def __repr__(self):
         return f"<Plan '{self.name}'>"
@@ -111,13 +111,11 @@ class Plan:
     @property
     def activities(self) -> List:
         """Return a list of upstream activities."""
-        from renku.ui.api.models.activity import get_activities
-
-        return get_activities(plan_id=self.id)
+        pass
 
     def get_latest_version(self) -> "Plan":
         """Return the latest version (derivative) of this plan."""
-        return cast(Plan, _get_latest_version(plan=self))
+        pass
 
 
 class CompositePlan:
@@ -178,7 +176,7 @@ class CompositePlan:
         Returns:
             A list of all plans in the supplied project.
         """
-        return _convert_plans(_list_plans(include_deleted=include_deleted, type=core_composite_plan.CompositePlan))
+        pass
 
     def __repr__(self):
         return f"<CompositePlan '{self.name}'>"
@@ -186,13 +184,11 @@ class CompositePlan:
     @property
     def activities(self) -> List:
         """Return a list of upstream activities."""
-        from renku.ui.api.models.activity import get_activities
-
-        return get_activities(plan_id=self.id)
+        pass
 
     def get_latest_version(self) -> "CompositePlan":
         """Return the latest version (derivative) of this plan."""
-        return cast(CompositePlan, _get_latest_version(plan=self))
+        pass
 
 
 def _convert_plan(plan) -> Union[Plan, CompositePlan]:
@@ -221,35 +217,9 @@ def _list_plans(
     Returns:
         A list of all plans in the supplied project.
     """
-    plan_gateway = get_plan_gateway()
-    if not plan_gateway:
-        return []
-
-    plans = plan_gateway.get_all_plans()
-    derivatives_mapping = {p.derived_from: p for p in plans if p.derived_from is not None}
-
-    def get_latest_plan(plan):
-        while plan.id in derivatives_mapping:
-            plan = derivatives_mapping[plan.id]
-        return plan
-
-    latest_plans = {get_latest_plan(p) for p in plans}
-
-    if not include_deleted:
-        latest_plans = {p for p in latest_plans if not p.deleted}
-
-    return [p for p in latest_plans if type is None or isinstance(p, type)]
+    pass
 
 
 def _get_latest_version(plan: Union[Plan, CompositePlan]) -> Union[Plan, CompositePlan]:
     """Get the latest version (derivative) of a plan or the plan itself if it's already the latest version."""
-    all_plans = _list_plans(include_deleted=False, type=None)
-    derivatives_mapping = {p.derived_from: p for p in all_plans if p.derived_from is not None}
-
-    derived_plan = None
-    plan_id = plan.id
-    while plan_id in derivatives_mapping:
-        derived_plan = derivatives_mapping[plan_id]
-        plan_id = derived_plan.id
-
-    return _convert_plan(derived_plan) if derived_plan is not None else plan
+    pass

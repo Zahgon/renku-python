@@ -77,7 +77,7 @@ class ProviderApi(IDatasetProviderPlugin):
     @property
     def uri(self) -> str:
         """Return provider's URI."""
-        return self._uri
+        pass
 
 
 class AddProviderInterface(abc.ABC):
@@ -261,28 +261,22 @@ class ImporterApi(abc.ABC):
     @property
     def provider_dataset(self) -> "ProviderDataset":
         """Return the remote dataset. This is only valid after a call to ``fetch_provider_dataset``."""
-        if self._provider_dataset is None:
-            raise errors.DatasetImportError("Dataset is not fetched")
-
-        return self._provider_dataset
+        pass
 
     @property
     def provider_dataset_files(self) -> List["ProviderDatasetFile"]:
         """Return list of dataset files. This is only valid after a call to ``fetch_provider_dataset``."""
-        if self._provider_dataset_files is None:
-            raise errors.DatasetImportError("Dataset is not fetched")
-
-        return self._provider_dataset_files
+        pass
 
     @property
     def uri(self) -> str:
         """Return url of this record."""
-        return self._uri
+        pass
 
     @property
     def original_uri(self) -> str:
         """Return original URI of this record without any conversion to DOI."""
-        return self._original_uri
+        pass
 
     @property
     def latest_uri(self) -> str:

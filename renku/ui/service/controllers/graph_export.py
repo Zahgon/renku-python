@@ -48,7 +48,7 @@ class GraphExportCtrl(ServiceCtrl, RenkuOperationMixin):
     @property
     def context(self):
         """Controller operation context."""
-        return self.ctx
+        pass
 
     def renku_op(self):
         """Renku operation for the controller."""

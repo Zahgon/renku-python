@@ -63,9 +63,4 @@ class JobManagementCache(BaseCache):
     @staticmethod
     def invalidate_job(user, job_id):
         """Remove users job record."""
-        job_obj = JobManagementCache.get_job(user, job_id)
-
-        if job_obj:
-            job_obj.delete()
-
-        return job_obj
+        pass

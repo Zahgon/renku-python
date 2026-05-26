@@ -48,88 +48,19 @@ class RenkuWorkflowFileExporter(IWorkflowConverter):
         nest_workflows: Optional[bool],
     ) -> str:
         """Converts the specified workflow to renku workflow file."""
-
-        def get_output_path():
-            if output:
-                path = output / workflow.name if output.is_dir() else output
-            else:
-                path = Path(tempfile.mkdtemp()) / workflow.name
-
-            absolute_path = Path(get_absolute_path(path))
-            if absolute_path.exists():
-                communication.confirm(f"Output file '{path}' exists. Overwrite it?", abort=True, warning=True)
-
-            return absolute_path
-
-        output_path = get_output_path()
-
-        if isinstance(workflow, CompositePlan):
-            RenkuWorkflowFileExporter.convert_composite_plan(plan=workflow, path=output_path)
-        else:
-            RenkuWorkflowFileExporter.convert_plan(plan=workflow, path=output_path)
-
-        return output_path.read_text()
+        pass
 
     @staticmethod
     def convert_composite_plan(plan: CompositePlan, path: Path):
         """Converts a composite plan to a workflow file."""
-        data: Dict[str, Any] = {
-            "name": plan.name,
-            "description": plan.description,
-            "keywords": plan.keywords,
-            "steps": [{p.name: RenkuWorkflowFileExporter.convert_step(step=p)} for p in plan.plans],
-        }
-
-        write_yaml(path=path, data=data)
+        pass
 
     @staticmethod
     def convert_plan(plan: Plan, path: Path):
         """Converts a Plan to Renku workflow file format."""
-        # NOTE: There is no root plan and we need to create one; its name can't be the same as step's (i.e. plan's) name
-        data = {
-            "name": f"{plan.name}-workflow-file",
-            "steps": [{plan.name: RenkuWorkflowFileExporter.convert_step(step=plan)}],
-        }
-        write_yaml(path=path, data=data)
+        pass
 
     @staticmethod
     def convert_step(step: Plan):
         """Converts a Plan to workflow file dict."""
-
-        def convert_path(parameter):
-            data = {"path": parameter.actual_value}
-            if parameter.prefix:
-                data["prefix"] = parameter.prefix.rstrip()
-            if parameter.description:
-                data["description"] = parameter.description
-
-            return data
-
-        def convert_parameter(parameter):
-            data = {"value": parameter.actual_value}
-            if parameter.prefix:
-                data["prefix"] = parameter.prefix.rstrip()
-            if parameter.description:
-                data["description"] = parameter.description
-
-            return data
-
-        # NOTE: Check to make sure that the parent CompositePlan doesn't have a child CompositePlan
-        if isinstance(step, CompositePlan):
-            raise errors.WorkflowExportError(
-                "Cannot export CompositePlans within a CompositePlan to Renku workflow file format"
-            )
-
-        step_data: Dict = {
-            "command": " ".join(step.to_argv(with_streams=True)),
-            "description": step.description,
-            "keywords": step.keywords,
-        }
-        if step.inputs:
-            step_data["inputs"] = [{p.name: convert_path(p)} for p in step.inputs]
-        if step.outputs:
-            step_data["outputs"] = [{p.name: convert_path(p)} for p in step.outputs]
-        if step.parameters:
-            step_data["parameters"] = [{p.name: convert_parameter(p)} for p in step.parameters]
-
-        return step_data
+        pass

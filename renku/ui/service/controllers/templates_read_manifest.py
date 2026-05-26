@@ -43,7 +43,7 @@ class TemplatesReadManifestCtrl(ServiceCtrl, RenkuOperationMixin):
     @property
     def context(self):
         """Controller context."""
-        return self.ctx
+        pass
 
     def template_manifest(self):
         """Reads template manifest."""

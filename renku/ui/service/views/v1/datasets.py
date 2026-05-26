@@ -59,7 +59,7 @@ def list_datasets_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsListCtrl_2_1(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @handle_common_except
@@ -84,7 +84,7 @@ def list_dataset_files_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsFilesListCtrl_2_1(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @handle_common_except
@@ -112,7 +112,7 @@ def add_file_to_dataset_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsAddFileCtrl_2_1(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @handle_common_except
@@ -140,7 +140,7 @@ def create_dataset_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsCreateCtrl_2_1(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @handle_common_except
@@ -167,7 +167,7 @@ def remove_dataset_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsRemoveCtrl_2_1(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @handle_common_except
@@ -194,7 +194,7 @@ def import_dataset_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsImportCtrl_2_1(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @handle_common_except
@@ -224,7 +224,7 @@ def edit_dataset_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsEditCtrl_2_1(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @handle_common_except
@@ -252,7 +252,7 @@ def unlink_file_view_2_1(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsUnlinkCtrl_2_1(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 def add_v1_specific_dataset_endpoints(dataset_blueprint):

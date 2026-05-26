@@ -146,7 +146,7 @@ WARNING_UNPROTECTED_SUBCOMMANDS = {"template": ["ls", "show", "validate"]}
 
 def _uuid_representer(dumper, data):
     """Add UUID serializer for YAML."""
-    return dumper.represent_str(str(data))
+    pass
 
 
 def _is_renku_project(path: Path) -> bool:
@@ -167,11 +167,7 @@ yaml.add_representer(uuid.UUID, _uuid_representer)
 
 def print_global_config_path(ctx, _, value):
     """Print global application's config path."""
-    if not value or ctx.resilient_parsing:
-        return
-
-    click.echo(project_context.global_config_path)
-    ctx.exit()
+    pass
 
 
 def is_allowed_subcommand(ctx):
@@ -243,7 +239,7 @@ def cli(ctx, path, external_storage_requested):
 @click.pass_context
 def help(ctx):
     """Show help message and exit."""
-    click.echo(ctx.parent.get_help())
+    pass
 
 
 # Register subcommands:

@@ -32,11 +32,7 @@ class StorageApiCommand(Command):
 
     def _injection_pre_hook(self, builder: Command, context: dict, *args, **kwargs) -> None:
         """Create a storage api provider."""
-
-        if not project_context.has_context():
-            raise ValueError("storage api builder needs a ProjectContext to be set.")
-
-        context["constructor_bindings"][IStorageService] = lambda: StorageService()
+        pass
 
     @check_finalized
     def build(self) -> Command:

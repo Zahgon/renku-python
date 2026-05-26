@@ -238,17 +238,12 @@ class Activity(Persistent):
     @cached_property
     def plan_with_values(self) -> Plan:
         """Get a copy of the associated plan with values from ParameterValues applied."""
-        plan = self.association.plan.copy()
-
-        for parameter in self.parameters:
-            parameter.apply_value_to_parameter(plan)
-
-        return plan
+        pass
 
     @property
     def deleted(self) -> bool:
         """Return if the activity was deleted."""
-        return self.invalidated_at is not None
+        pass
 
     @staticmethod
     def generate_id(uuid: Optional[str] = None) -> str:

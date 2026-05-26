@@ -73,10 +73,7 @@ def _migrate_old_workflows(migration_context, strict):
 
     def sort_cwl_commits(e1, e2):
         """Sorts cwl commits in order of their creation."""
-        commit1 = e1[1]
-        commit2 = e2[1]
-
-        return commit1.compare_to(commit2)
+        pass
 
     cache = RepositoryCache.from_repository(project_context.repository)
     migration_context.cache = cache

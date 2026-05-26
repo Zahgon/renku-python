@@ -542,14 +542,7 @@ def dataset():
 )
 def list_dataset(format, columns):
     """List datasets."""
-    from renku.command.dataset import list_datasets_command
-
-    if format not in DATASETS_FORMATS:
-        raise click.BadParameter(f"format '{format}' not supported")
-
-    result = list_datasets_command().lock_dataset().build().execute()
-
-    click.echo(DATASETS_FORMATS[format](result.output, columns=columns))
+    pass
 
 
 @dataset.command()
@@ -671,83 +664,7 @@ def create(slug, title, name, description, creators, metadata, keyword, storage,
 )
 def edit(slug, title, name, description, creators, metadata, metadata_source, keywords, unset):
     """Edit dataset metadata."""
-    from renku.command.dataset import edit_dataset_command
-    from renku.core.util.metadata import construct_creators
-    from renku.ui.cli.utils.callback import ClickCallback
-
-    communicator = ClickCallback()
-
-    if title != NO_VALUE:
-        if name != NO_VALUE:
-            raise errors.ParameterError("Cannot pass both 'title' and 'name'", show_prefix=False)
-        communicator.warn("The '-t/--title' flags are deprecated. Use '-n/--name' instead.")
-        name = title
-
-    images: Union[None, NoValueType] = NO_VALUE
-
-    if list(creators) == [NO_VALUE]:
-        creators = NO_VALUE
-
-    if list(keywords) == [NO_VALUE]:
-        keywords = NO_VALUE
-
-    if "k" in unset or "keywords" in unset:
-        if keywords is not NO_VALUE:
-            raise click.UsageError("Cant use '--keyword' together with unsetting keyword")
-        keywords = None
-
-    if "m" in unset or "metadata" in unset:
-        if metadata is not NO_VALUE:
-            raise click.UsageError("Cant use '--metadata' together with unsetting metadata")
-        metadata = None
-
-    if "i" in unset or "images" in unset:
-        images = None
-
-    if metadata_source is not NO_VALUE and metadata is NO_VALUE:
-        raise click.UsageError("The '--metadata-source' option can only be used with the '--metadata' flag")
-
-    if metadata_source is NO_VALUE and metadata is not NO_VALUE:
-        metadata_source = "renku"
-
-    custom_metadata = metadata
-    no_email_warnings = False
-
-    if creators and creators is not NO_VALUE:
-        creators, no_email_warnings = construct_creators(creators, ignore_email=True)  # type: ignore
-
-    if metadata and metadata is not NO_VALUE:
-        path = Path(metadata)
-
-        if not path.exists():
-            raise click.UsageError(f"Path {path} does not exist.")
-        custom_metadata = json.loads(Path(metadata).read_text())
-
-    updated = (
-        edit_dataset_command()
-        .build()
-        .execute(
-            slug=slug,
-            name=name,
-            description=description,
-            creators=creators,
-            keywords=keywords,
-            images=images,
-            custom_metadata=custom_metadata,
-            custom_metadata_source=metadata_source,
-        )
-    ).output
-
-    if not updated:
-        click.echo(
-            "Nothing to update. "
-            "Check available fields with `renku dataset edit --help`\n\n"
-            'Hint: `renku dataset edit --name "new name"`'
-        )
-    else:
-        click.echo("Successfully updated: {}.".format(", ".join(updated.keys())))
-        if no_email_warnings:
-            communicator.warn("No email or wrong format for: " + ", ".join(cast(List[str], no_email_warnings)))
+    pass
 
 
 @dataset.command("show")
@@ -868,19 +785,7 @@ def add(slug, urls, force, overwrite, create, destination, datadir, **kwargs):
 )
 def ls_files(slugs, tag, creators, include, exclude, format, columns):
     """List files in dataset."""
-    from renku.command.dataset import list_files_command
-
-    if format not in DATASETS_FORMATS:
-        raise click.BadParameter(f"Format '{format}' not supported")
-
-    result = (
-        list_files_command()
-        .lock_dataset()
-        .build()
-        .execute(datasets=slugs, tag=tag, creators=creators, include=include, exclude=exclude)
-    )
-
-    click.echo(DATASET_FILES_FORMATS[format](result.output, columns=columns))
+    pass
 
 
 @dataset.command()
@@ -925,10 +830,7 @@ def remove(slug):
 @click.option("-f", "--force", is_flag=True, help="Allow overwriting existing tags.")
 def tag(slug, tag, description, force):
     """Create a tag for a dataset."""
-    from renku.command.dataset import add_dataset_tag_command
-
-    add_dataset_tag_command().build().execute(dataset_slug=slug, tag=tag, description=description, force=force)
-    click.secho("OK", fg=color.GREEN)
+    pass
 
 
 @dataset.command("rm-tags")
@@ -936,10 +838,7 @@ def tag(slug, tag, description, force):
 @click.argument("tags", nargs=-1)
 def remove_tags(slug, tags):
     """Remove tags from a dataset."""
-    from renku.command.dataset import remove_dataset_tags_command
-
-    remove_dataset_tags_command().build().execute(dataset_slug=slug, tags=tags)
-    click.secho("OK", fg=color.GREEN)
+    pass
 
 
 @dataset.command("ls-tags")
@@ -949,10 +848,7 @@ def remove_tags(slug, tags):
 )
 def ls_tags(slug, format):
     """List all tags of a dataset."""
-    from renku.command.dataset import list_tags_command
-
-    result = list_tags_command().lock_dataset().build().execute(dataset_slug=slug, format=format)
-    click.echo(result.output)
+    pass
 
 
 def export_provider_argument(*_, **__):
@@ -961,10 +857,6 @@ def export_provider_argument(*_, **__):
     def wrapper(f):
         from click import argument
 
-        def get_providers_names():
-            from renku.core.dataset.providers.factory import ProviderFactory
-
-            return [p.name.lower() for p in ProviderFactory.get_export_providers()]  # type: ignore
 
         return argument("provider", type=click.Choice(Proxy(get_providers_names)))(f)
 
@@ -1029,23 +921,7 @@ def import_(uri, slug, extract, yes, datadir, name, **kwargs):
 
     Supported providers: [Dataverse, Renku, Zenodo]
     """
-    from renku.command.dataset import import_dataset_command
-    from renku.ui.cli.utils.callback import ClickCallback
-
-    communicator = ClickCallback()
-
-    if name:
-        if slug:
-            raise errors.ParameterError("Cannot pass both 'slug' and 'name'", show_prefix=False)
-        communicator.warn("The '--short-name/--name' flags are deprecated. Use '-s/--slug' instead.")
-        slug = name
-
-    import_dataset_command().with_communicator(communicator).build().execute(
-        uri=uri, slug=slug, extract=extract, yes=yes, datadir=datadir, **kwargs
-    )
-
-    click.secho(" " * 79 + "\r", nl=False)
-    click.secho("OK", fg=color.GREEN)
+    pass
 
 
 @dataset.command()
@@ -1224,7 +1100,4 @@ def mount(slug, existing, unmount, yes):
 @click.argument("slug", shell_complete=shell_complete_datasets)
 def unmount(slug):
     """Unmount a backend storage in the dataset's data directory."""
-    from renku.command.dataset import unmount_cloud_storage_command
-    from renku.ui.cli.utils.callback import ClickCallback
-
-    unmount_cloud_storage_command().with_communicator(ClickCallback()).build().execute(slug=slug)
+    pass

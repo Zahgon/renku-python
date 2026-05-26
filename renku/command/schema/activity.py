@@ -129,20 +129,7 @@ class ActivitySchema(JsonLDSchema):
         Note: since DateField uses `strftime` as format, which only supports timezone info without a colon
         e.g. `+0100` instead of `+01:00`, we have to deal with milliseconds manually instead of using a format string.
         """
-
-        def _replace_times(obj):
-            obj.unfreeze()
-            obj.started_at_time = obj.started_at_time.replace(microsecond=0)
-            obj.ended_at_time = obj.ended_at_time.replace(microsecond=0)
-            obj.freeze()
-
-        if many:
-            for obj in objs:
-                _replace_times(obj)
-            return objs
-
-        _replace_times(objs)
-        return objs
+        pass
 
 
 class WorkflowFileActivityCollectionSchema(JsonLDSchema):

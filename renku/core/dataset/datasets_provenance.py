@@ -37,7 +37,7 @@ class DatasetsProvenance:
     @property
     def datasets(self) -> List["Dataset"]:
         """Return an iterator of datasets."""
-        return self.dataset_gateway.get_all_active_datasets()
+        pass
 
     def get_by_id(self, id: str, immutable: bool = False) -> Optional["Dataset"]:
         """Return a dataset by its id."""
@@ -94,10 +94,7 @@ class DatasetsProvenance:
 
     def get_previous_version(self, dataset: "Dataset") -> Optional["Dataset"]:
         """Return the previous version of a dataset if any."""
-        if dataset.is_derivation():
-            return self.get_by_id(dataset.derived_from.url_id)  # type: ignore
-
-        return None
+        pass
 
     def add_or_update(self, dataset: "Dataset", date: Optional[datetime] = None, creator: Optional["Person"] = None):
         """Add/update a dataset according to its new content.

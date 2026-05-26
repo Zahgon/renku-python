@@ -21,7 +21,4 @@ from renku.domain_model.project_context import project_context
 
 def remove_caches():
     """Remove caches and temporary files."""
-    cache_paths = [CACHE, RENKU_TMP]
-    paths = [project_context.path / RENKU_HOME / p for p in cache_paths]
-
-    project_context.repository.clean(paths=paths)
+    pass

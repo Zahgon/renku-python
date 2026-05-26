@@ -125,7 +125,7 @@ class TextMatrix:
     @property
     def size(self) -> Size:
         """The size of the matrix."""
-        return self._size
+        pass
 
     def __getitem__(self, index: Tuple[int, int]) -> str:
         """Get element at width,height position."""
@@ -239,7 +239,7 @@ class RectangleShape(Shape):
         Returns:
             Bounds of this shape.
         """
-        return self.start, self.end
+        pass
 
 
 class TextShape(Shape):
@@ -280,9 +280,7 @@ class TextShape(Shape):
         Returns:
             Bounds of this shape.
         """
-        max_line_len = max(len(line) for line in self.text)
-        num_lines = len(self.text)
-        return (self.point, Point(self.point.x + max_line_len - 1, self.point.y + num_lines - 1))
+        pass
 
 
 class NodeShape(Shape):
@@ -318,11 +316,7 @@ class NodeShape(Shape):
         Returns:
             Bounds of this shape.
         """
-        box_extent = self.box_shape.extent
-        return Point(box_extent[0].x, box_extent[0].y), Point(
-            box_extent[1].x,
-            box_extent[1].y,
-        )
+        pass
 
 
 class EdgeShape(Shape):
@@ -343,8 +337,7 @@ class EdgeShape(Shape):
         Returns:
             Next color string to use.
         """
-        EdgeShape.CURRENT_COLOR = (EdgeShape.CURRENT_COLOR + 1) % len(EdgeShape.COLORS)
-        return EdgeShape.COLORS[EdgeShape.CURRENT_COLOR]
+        pass
 
     def intersects_with(self, other_edge: "EdgeShape") -> bool:
         """Checks whether this edge intersects with other edges.
@@ -355,7 +348,7 @@ class EdgeShape(Shape):
         Returns:
             bool: True if this edge intersects ``other_edge``, False otherwise.
         """
-        return not set(line_points(self.start, self.end)).intersection(set(line_points(self.start, self.end)))
+        pass
 
     def draw(self, matrix: TextMatrix, color: bool = True, ascii=False) -> None:
         """Draw self onto a text matrix..
@@ -379,9 +372,7 @@ class EdgeShape(Shape):
         Returns:
             Bounds of this shape.
         """
-        return Point(min(self.start.x, self.end.x), min(self.start.y, self.end.y)), Point(
-            max(self.start.x, self.end.x), max(self.start.y, self.end.y)
-        )
+        pass
 
 
 class TextCanvas:
@@ -398,7 +389,7 @@ class TextCanvas:
             shape(Shape): The shape to add.
             layer(int, optional): The layer to add the shape to (Default value = 0).
         """
-        self.shapes[layer].append(shape)
+        pass
 
     def get_coordinates(self, point: Point) -> Point:
         """Get actual, transformed coordinates of a node.
@@ -409,7 +400,7 @@ class TextCanvas:
         Returns:
             Point: Coordinates in parent coordinate system.
         """
-        return Point(point.x + self.x_offset, point.y)
+        pass
 
     def render(self, color: bool = True, ascii=False):
         """Render contained shapes onto canvas.

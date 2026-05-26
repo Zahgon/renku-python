@@ -886,47 +886,7 @@ def compose(
     steps,
 ):
     """Create a composite workflow consisting of multiple steps."""
-    from renku.command.workflow import compose_workflow_command
-    from renku.core.util.metadata import construct_creators
-    from renku.ui.cli.utils.terminal import print_composite_plan
-
-    if (sources or sinks) and steps:
-        click.secho(ERROR + "--from/--to cannot be used at the same time as passing run/step names.")
-        exit(1)
-    elif not (sources or sinks or steps):
-        click.secho(ERROR + "Either --from/--to passing run/step names is required.")
-        exit(1)
-
-    if creators:
-        creators, _ = construct_creators(creators)
-
-    if map_all:
-        map_inputs = map_outputs = map_params = True
-
-    result = (
-        compose_workflow_command()
-        .build()
-        .execute(
-            name=name,
-            description=description,
-            mappings=mappings,
-            defaults=defaults,
-            links=links,
-            param_descriptions=describe_param,
-            map_inputs=map_inputs,
-            map_outputs=map_outputs,
-            map_params=map_params,
-            link_all=link_all,
-            keywords=keyword,
-            steps=steps,
-            sources=sources,
-            sinks=sinks,
-            creators=creators,
-        )
-    )
-
-    if not result.error:
-        print_composite_plan(result.output)
+    pass
 
 
 @workflow.command()
@@ -1000,48 +960,7 @@ def edit(
     keywords,
 ):
     """Edit workflow details."""
-    from renku.command.view_model.plan import PlanViewModel
-    from renku.command.workflow import edit_workflow_command
-    from renku.core.util.metadata import construct_creators
-    from renku.ui.cli.utils.terminal import print_composite_plan, print_plan
-
-    if list(creators) == [NO_VALUE]:
-        creators = NO_VALUE
-
-    keywords = list(keywords)
-    if keywords == [NO_VALUE]:
-        keywords = NO_VALUE
-
-    if creators and creators is not NO_VALUE:
-        creators, _ = construct_creators(creators, ignore_email=True)
-
-    custom_metadata = None
-
-    if metadata:
-        custom_metadata = json.loads(Path(metadata).read_text())
-
-    result = (
-        edit_workflow_command()
-        .build()
-        .execute(
-            name=workflow_name,
-            new_name=name,
-            description=description,
-            set_params=set_params,
-            map_params=map_params,
-            rename_params=rename_params,
-            describe_params=describe_params,
-            creators=creators,
-            keywords=keywords,
-            custom_metadata=custom_metadata,
-        )
-    )
-    if not result.error:
-        plan = result.output
-        if isinstance(plan, PlanViewModel):
-            print_plan(plan)
-        else:
-            print_composite_plan(plan)
+    pass
 
 
 @workflow.command()
@@ -1107,19 +1026,7 @@ def inputs(ctx, paths):
 
     <PATHS>    Limit results to these paths.
     """
-    from renku.command.workflow import workflow_inputs_command
-
-    result = workflow_inputs_command().build().execute(paths=paths)
-
-    input_paths = result.output
-
-    click.echo("\n".join(input_paths))
-
-    if paths:
-        if not input_paths or any(
-            p not in input_paths and all(Path(o) not in Path(p).parents for o in input_paths) for p in paths
-        ):
-            ctx.exit(1)
+    pass
 
 
 @workflow.command()
@@ -1130,19 +1037,7 @@ def outputs(ctx, paths):
 
     <PATHS>    Limit results to these paths.
     """
-    from renku.command.workflow import workflow_outputs_command
-
-    result = workflow_outputs_command().build().execute(paths=paths)
-
-    output_paths = result.output
-
-    click.echo("\n".join(output_paths))
-
-    if paths:
-        if not output_paths or any(
-            p not in output_paths and all(Path(o) not in Path(p).parents for o in output_paths) for p in paths
-        ):
-            ctx.exit(1)
+    pass
 
 
 @workflow.command()
@@ -1248,59 +1143,7 @@ def visualize(sources, columns, exclude_files, ascii, revision, format, interact
 
     Either PATHS or --from need to be set.
     """
-    from renku.command.workflow import visualize_graph_command
-
-    if format == WORKFLOW_VISUALIZE_FORMATS["console"] and pager and no_pager:
-        raise errors.ParameterError("Can't use both --pager and --no-pager.")
-    if revision and not paths:
-        raise errors.ParameterError("Can't use --revision without specifying PATHS.")
-
-    result = (
-        visualize_graph_command()
-        .build()
-        .execute(sources=sources, targets=paths, show_files=not exclude_files, revision=revision)
-    )
-    if format == WORKFLOW_VISUALIZE_FORMATS["dot"]:
-        output = result.output.dot_representation(columns=columns)
-
-        if not output:
-            return
-
-        click.echo(output)
-        return
-    else:
-        text_output, navigation_data = result.output.text_representation(
-            columns=columns, color=not no_color, ascii=ascii
-        )
-
-        if not text_output:
-            return
-
-        if not interactive:
-            max_width = max(node[1].x for layer in navigation_data for node in layer)
-            tty_size = shutil.get_terminal_size(fallback=(120, 120))
-
-            if no_pager or not sys.stdout.isatty() or os.system(f"less 2>{os.devnull}") != 0:  # nosec
-                use_pager = False
-            elif pager:
-                use_pager = True
-            elif max_width < tty_size.columns:
-                use_pager = False
-            else:
-                use_pager = True
-
-            if use_pager:
-                show_text_with_pager(text_output)
-            else:
-                click.echo(text_output)
-            return
-
-        from renku.ui.cli.utils.curses import CursesActivityGraphViewer
-
-        viewer = CursesActivityGraphViewer(
-            text_output, navigation_data, result.output.vertical_space, use_color=not no_color
-        )
-        viewer.run()
+    pass
 
 
 @workflow.command()
@@ -1334,30 +1177,7 @@ def visualize(sources, columns, exclude_files, ascii, revision, format, interact
 @click.argument("name_or_id", required=True, shell_complete=shell_complete_workflows)
 def iterate(name_or_id, mappings, mapping_path, dry_run, provider, config, skip_metadata_update):
     """Execute a workflow by iterating through a range of provided parameters."""
-    from renku.command.view_model.plan import PlanViewModel
-    from renku.command.workflow import iterate_workflow_command, show_workflow_command
-    from renku.ui.cli.utils.terminal import print_composite_plan, print_plan
-
-    if len(mappings) == 0 and mapping_path is None:
-        raise errors.UsageError("No mapping has been given for the iteration!")
-
-    plan = show_workflow_command().build().execute(name_or_id_or_path=name_or_id).output
-
-    if plan:
-        if isinstance(plan, PlanViewModel):
-            print_plan(plan)
-        else:
-            print_composite_plan(plan)
-
-    communicator = ClickCallback()
-    iterate_workflow_command(skip_metadata_update=skip_metadata_update).with_communicator(communicator).build().execute(
-        name_or_id=name_or_id,
-        mapping_path=mapping_path,
-        mappings=mappings,
-        dry_run=dry_run,
-        provider=provider,
-        config=config,
-    )
+    pass
 
 
 @workflow.command()
@@ -1388,14 +1208,4 @@ def iterate(name_or_id, mappings, mapping_path, dry_run, provider, config, skip_
 @click.argument("activity_id", required=True)
 def revert(metadata_only, force, plan, activity_id):
     """Revert activity metadata and generations."""
-    from renku.command.workflow import revert_activity_command
-
-    communicator = ClickCallback()
-    try:
-        revert_activity_command().with_communicator(communicator).build().execute(
-            metadata_only=metadata_only, force=force, delete_plan=plan, activity_id=activity_id
-        )
-    except errors.ActivityDownstreamNotEmptyError:
-        raise errors.ParameterError(
-            "Activity has downstream dependent activities: Pass '--force' if you want to revert the activity anyways."
-        )
+    pass

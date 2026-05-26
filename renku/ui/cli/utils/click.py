@@ -120,13 +120,7 @@ class MutuallyExclusiveOption(click.Option):
 
     def handle_parse_result(self, ctx, opts, args):
         """Handles the parse result for the option."""
-        if self.mutually_exclusive.intersection(opts) and self.name in opts:
-            raise click.UsageError(
-                "Illegal usage: `{}` is mutually exclusive with "
-                "arguments `{}`.".format(self.name, ", ".join(sorted(self.mutually_exclusive_names)))
-            )
-
-        return super().handle_parse_result(ctx, opts, args)
+        pass
 
 
 def create_options(providers, parameter_function: str):

@@ -53,7 +53,7 @@ def show_project_view(user_data, cache):
       tags:
         - project
     """
-    return ProjectShowCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @project_blueprint.route("/project.edit", methods=["POST"], provide_automatic_options=False, versions=ALL_VERSIONS)
@@ -84,7 +84,7 @@ def edit_project_view(user_data, cache):
       tags:
         - project
     """
-    return ProjectEditCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @project_blueprint.route(
@@ -112,4 +112,4 @@ def get_project_lock_status(user_data, cache):
       tags:
         - project
     """
-    return ProjectLockStatusCtrl(cache, user_data, dict(request.args)).to_response()
+    pass

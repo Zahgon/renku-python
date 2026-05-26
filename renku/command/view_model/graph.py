@@ -53,7 +53,7 @@ class GraphViewModel:
         Returns:
             List[Dict]: The Python list of dictionary representation of the graph.
         """
-        return self._graph
+        pass
 
     def as_jsonld_string(self, indentation: Optional[int] = 2) -> str:
         """Get the JSON-LD representation as a string.

@@ -62,11 +62,7 @@ def _patched_get_injector_or_die() -> inject.Injector:
 
     Allows deferred definition of an injector per thread.
     """
-    injector = getattr(_LOCAL, "injector", None)
-    if not injector:
-        raise inject.InjectorException("No injector is configured")
-
-    return injector
+    pass
 
 
 def _patched_configure(config: Optional[inject.BinderCallable] = None, bind_in_runtime: bool = True) -> inject.Injector:
@@ -79,13 +75,7 @@ def _patched_configure(config: Optional[inject.BinderCallable] = None, bind_in_r
     Returns:
         Injector: Thread-safe injector with bindings applied.
     """
-
-    if getattr(_LOCAL, "injector", None):
-        raise inject.InjectorException("Injector is already configured")
-
-    _LOCAL.injector = inject.Injector(config, bind_in_runtime=bind_in_runtime)
-
-    return _LOCAL.injector
+    pass
 
 
 inject.configure = _patched_configure
@@ -165,13 +155,7 @@ class Command:
             builder("Command"): Current ``CommandBuilder``.
             context(dict): Current context dictionary.
         """
-        if not project_context.has_context():
-            path = get_git_path(self._working_directory or ".")
-            project_context.push_path(path)
-            self._context_added = True
-
-        context["bindings"] = {}
-        context["constructor_bindings"] = {}
+        pass
 
     def _pre_hook(self, builder: "Command", context: dict, *args, **kwargs) -> None:
         """Setup project.
@@ -180,9 +164,7 @@ class Command:
             builder("Command"): Current ``CommandBuilder``.
             context(dict): Current context dictionary.
         """
-
-        stack = contextlib.ExitStack()
-        context["stack"] = stack
+        pass
 
     def _post_hook(self, builder: "Command", context: dict, result: "CommandResult", *args, **kwargs) -> None:
         """Post-hook method.
@@ -192,13 +174,7 @@ class Command:
             context(dict): Current context dictionary.
             result("CommandResult"): Result of command execution.
         """
-        remove_injector()
-
-        if self._context_added:
-            project_context.pop_context()
-
-        if result.error:
-            raise result.error
+        pass
 
     def execute(self, *args, **kwargs) -> "CommandResult":
         """Execute the wrapped operation.
@@ -221,13 +197,6 @@ class Command:
                 for hook in self.injection_pre_hooks[o]:
                     hook(self, context, *args, **kwargs)
 
-        def _bind(binder):
-            for key, value in context["bindings"].items():
-                binder.bind(key, value)
-            for key, value in context["constructor_bindings"].items():
-                binder.bind_to_constructor(key, value)
-
-            return binder
 
         inject.configure(_bind, bind_in_runtime=False)
 
@@ -269,26 +238,16 @@ class Command:
     @property
     def finalized(self) -> bool:
         """Whether this builder is still being constructed or has been finalized."""
-        if hasattr(self, "_builder"):
-            return self._builder.finalized
-        return self._finalized
+        pass
 
     def any_builder_is_instance_of(self, cls: Type) -> bool:
         """Check if any 'chained' command builder is an instance of a specific command builder class."""
-        if isinstance(self, cls):
-            return True
-        elif "_builder" in self.__dict__:
-            return self._builder.any_builder_is_instance_of(cls)
-        else:
-            return False
+        pass
 
     @property
     def will_write_to_database(self) -> bool:
         """Will running the command write anything to the metadata store."""
-        try:
-            return self._write
-        except AttributeError:
-            return False
+        pass
 
     @check_finalized
     def add_injection_pre_hook(self, order: int, hook: Callable):
@@ -373,9 +332,7 @@ class Command:
         Returns:
             Command: This command.
         """
-        self._working_directory = directory
-
-        return self
+        pass
 
     @check_finalized
     def track_std_streams(self) -> "Command":
@@ -384,9 +341,7 @@ class Command:
         Returns:
             Command: This command.
         """
-        self._track_std_streams = True
-
-        return self
+        pass
 
     @check_finalized
     def with_git_isolation(self) -> "Command":
@@ -459,9 +414,7 @@ class Command:
     @check_finalized
     def require_login(self) -> "Command":
         """Check that the user is logged in."""
-        from renku.command.command_builder.repo import RequireLogin
-
-        return RequireLogin(self)
+        pass
 
     @check_finalized
     def with_communicator(self, communicator: CommunicationCallback) -> "Command":
@@ -537,7 +490,4 @@ class RequireExecutable(Command):
             builder(Command): Current ``CommandBuilder``.
             context(dict): Current context.
         """
-        if not shutil.which(self._executable):
-            raise errors.ExecutableNotFound(
-                f"Couldn't find the executable '{self._executable}' on this system. Please make sure it's installed"
-            )
+        pass

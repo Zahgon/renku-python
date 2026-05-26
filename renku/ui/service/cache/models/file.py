@@ -48,14 +48,12 @@ class File(Model):
     @property
     def abs_path(self):
         """Full path of cached file."""
-        return CACHE_UPLOADS_PATH / self.user_id / self.relative_path
+        pass
 
     @property
     def age(self):
         """Returns file's age in seconds."""
-        # NOTE: `created_at` field is aligned to UTC timezone.
-        age = int((datetime.utcnow() - self.created_at).total_seconds())
-        return age
+        pass
 
     def exists(self):
         """Ensure a file exists on file system."""
@@ -109,14 +107,12 @@ class FileChunk(Model):
     @property
     def abs_path(self):
         """Full path of cached file."""
-        return CACHE_UPLOADS_PATH / self.user_id / self.chunked_id / self.relative_path
+        pass
 
     @property
     def age(self):
         """Returns file's age in seconds."""
-        # NOTE: `created_at` field is aligned to UTC timezone.
-        age = int((datetime.utcnow() - self.created_at).total_seconds())
-        return age
+        pass
 
     def exists(self):
         """Ensure a file exists on file system."""

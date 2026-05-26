@@ -69,7 +69,7 @@ def read_manifest_from_template(user_data, cache):
       tags:
         - templates
     """
-    return TemplatesReadManifestCtrl(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @templates_blueprint.route(
@@ -100,7 +100,7 @@ def create_project_from_template(user_data, cache):
       tags:
         - templates
     """
-    return TemplatesCreateProjectCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 templates_blueprint = add_v1_specific_template_endpoints(templates_blueprint)

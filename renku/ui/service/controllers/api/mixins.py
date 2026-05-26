@@ -49,16 +49,7 @@ PROJECT_FETCH_TIME = 30
 
 def local_identity(method):
     """Ensure identity on local execution."""
-
-    @wraps(method)
-    def _impl(self, *method_args, **method_kwargs):
-        """Implementation of method wrapper."""
-        if not self.user or not isinstance(self.user, User):
-            raise UserAnonymousError()
-
-        return method(self, *method_args, **method_kwargs)
-
-    return _impl
+    pass
 
 
 class RenkuOperationMixin(metaclass=ABCMeta):
@@ -112,17 +103,12 @@ class RenkuOperationMixin(metaclass=ABCMeta):
     @property
     def project_path(self) -> Optional[Path]:
         """Absolute project's path."""
-        return self._project_path
+        pass
 
     @project_path.setter
     def project_path(self, path: Optional[Union[str, Path]]):
         """Set absolute project's path."""
-        if not path:
-            self._project_path = None
-            return
-
-        path = normalize_git_url(str(path))
-        self._project_path = Path(path)
+        pass
 
     @abstractmethod
     def renku_op(self):

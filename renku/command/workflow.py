@@ -55,14 +55,12 @@ def show_workflow_command():
 
 def compose_workflow_command():
     """Command that creates a composite of several workflows."""
-    return (
-        Command().command(compose_workflow).require_migration().require_clean().with_database(write=True).with_commit()
-    )
+    pass
 
 
 def edit_workflow_command():
     """Command that edits the properties of a given workflow."""
-    return Command().command(edit_workflow).require_clean().with_database(write=True).with_commit()
+    pass
 
 
 def export_workflow_command():
@@ -72,12 +70,12 @@ def export_workflow_command():
 
 def workflow_inputs_command():
     """Command that shows inputs used by workflows."""
-    return Command().command(workflow_inputs).require_migration().with_database(write=False)
+    pass
 
 
 def workflow_outputs_command():
     """Command that shows inputs used by workflows."""
-    return Command().command(workflow_outputs).require_migration().with_database(write=False)
+    pass
 
 
 def execute_workflow_command(skip_metadata_update: bool):
@@ -92,21 +90,14 @@ def execute_workflow_command(skip_metadata_update: bool):
 
 def visualize_graph_command():
     """Execute the graph visualization command."""
-    return Command().command(visualize_graph).require_migration().with_database(write=False)
+    pass
 
 
 def iterate_workflow_command(skip_metadata_update: bool):
     """Command that executes several workflows given a set of variables."""
-    command = Command().command(iterate_workflow).require_migration().require_clean()
-    if skip_metadata_update:
-        command = command.with_database(write=False)
-    else:
-        command = command.with_database(write=True).with_commit()
-    return command
+    pass
 
 
 def revert_activity_command():
     """Command that reverts an activity."""
-    return (
-        Command().command(revert_activity).require_migration().require_clean().with_database(write=True).with_commit()
-    )
+    pass

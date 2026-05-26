@@ -62,10 +62,7 @@ def read_manifest_from_template_1_5(user_data, cache):
       tags:
         - templates
     """
-    ctrl = TemplatesReadManifestCtrl(cache, user_data, dict(request.args))
-    ctrl.RESPONSE_SERIALIZER = ManifestTemplatesResponseRPC_1_5()  # type: ignore
-
-    return ctrl.to_response()
+    pass
 
 
 @handle_common_except
@@ -102,8 +99,7 @@ def read_manifest_from_template_v2_2(user_data, cache):
       tags:
         - templates
     """
-    ctrl = TemplatesReadManifestCtrl_v2_2(cache, user_data, dict(request.args))
-    return ctrl.to_response()
+    pass
 
 
 @handle_common_except
@@ -131,9 +127,7 @@ def create_project_from_template_v2_2(user_data, cache):
       tags:
         - templates
     """
-    ctrl = TemplatesCreateProjectCtrl_v2_2(cache, user_data, dict(request.json))  # type: ignore
-
-    return ctrl.to_response()
+    pass
 
 
 def add_v1_specific_template_endpoints(templates_blueprint):

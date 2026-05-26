@@ -489,17 +489,17 @@ class Dataset(Persistent):
     @property
     def creators_csv(self):
         """Comma-separated list of creators associated with dataset."""
-        return ", ".join(creator.name for creator in self.creators)
+        pass
 
     @property
     def creators_full_csv(self):
         """Comma-separated list of creators with full identity."""
-        return ", ".join(creator.full_identity for creator in self.creators)
+        pass
 
     @property
     def keywords_csv(self):
         """Comma-separated list of keywords associated with dataset."""
-        return ", ".join(self.keywords or [])
+        pass
 
     def get_datadir(self) -> Path:
         """Return dataset's data directory relative to project's root."""

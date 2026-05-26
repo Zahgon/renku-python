@@ -206,7 +206,7 @@ class DataverseImporter(RepositoryImporter):
     @property
     def latest_uri(self):
         """Get URI of latest version."""
-        return self._uri
+        pass
 
     def get_files(self):
         """Get Dataverse files metadata as ``DataverseFileSerializer``."""
@@ -236,34 +236,12 @@ class DataverseImporter(RepositoryImporter):
             @pre_load
             def fix_data(self, data, **kwargs):
                 """Fix data that is received from Dataverse."""
-                # Fix context
-                context = data.get("@context")
-                if context and isinstance(context, str):
-                    if context == "http://schema.org":
-                        context = "http://schema.org/"
-                    data["@context"] = {"@base": context, "@vocab": context}
-
-                # Add type to creators
-                creators = data.get("creator", [])
-                for c in creators:
-                    c["@type"] = [str(t) for t in PersonSchema.opts.rdf_type]
-
-                # Fix license to be a string
-                license = data.get("license")
-                if license and isinstance(license, dict):
-                    data["license"] = license.get("url", "")
-
-                return data
+                pass
 
             @post_load
             def fix_timezone(self, obj, **kwargs):
                 """Add timezone to datetime object."""
-                if obj.get("date_modified"):
-                    obj["date_modified"] = fix_datetime(obj["date_modified"])
-                if obj.get("date_published"):
-                    obj["date_published"] = fix_datetime(obj["date_published"])
-
-                return obj
+                pass
 
         files = self.get_files()
         dataset = ProviderDataset.from_jsonld(data=self._json, schema_class=DataverseDatasetSchema)
@@ -329,20 +307,7 @@ class DataverseFileSerializer:
     @property
     def remote_url(self):
         """Get remote URL as ``urllib.ParseResult``."""
-        if self.content_url is not None:
-            return urllib.parse.urlparse(self.content_url)
-
-        if self.identifier is None:
-            return None
-
-        doi = extract_doi(self.identifier)
-
-        if doi is None:
-            return None
-
-        file_url = make_file_url("doi:" + doi, self.parent_url)
-
-        return urllib.parse.urlparse(file_url)
+        pass
 
 
 class DataverseExporter(ExporterApi):
@@ -593,8 +558,4 @@ def make_versions_url(record_id, base_url):
 
 def make_file_url(file_id, base_url):
     """Create URL to access record by ID."""
-    url_parts = list(urlparse.urlparse(base_url))
-    url_parts[2] = posixpath.join(DATAVERSE_API_PATH, DATAVERSE_FILE_API)
-    args_dict = {"persistentId": file_id}
-    url_parts[4] = urllib.parse.urlencode(args_dict)
-    return urllib.parse.urlunparse(url_parts)
+    pass

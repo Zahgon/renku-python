@@ -26,12 +26,7 @@ class JSONEncoder(json.JSONEncoder):
 
     def default(self, obj):
         """Encode more types."""
-        if isinstance(obj, UUID):
-            return obj.hex
-        elif isinstance(obj, datetime.datetime):
-            return obj.isoformat()
-
-        return super().default(obj)
+        pass
 
 
 dumps = functools.partial(json.dumps, cls=JSONEncoder)

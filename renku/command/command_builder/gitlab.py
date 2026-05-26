@@ -32,19 +32,7 @@ class GitlabApiCommand(Command):
 
     def _injection_pre_hook(self, builder: Command, context: dict, *args, **kwargs) -> None:
         """Create a gitlab api provider."""
-
-        if not project_context.has_context():
-            raise ValueError("Gitlab API builder needs a ProjectContext to be set.")
-
-        def _get_provider():
-            from renku.core.login import read_renku_token
-
-            token = read_renku_token(None, True)
-            if not token:
-                return None
-            return GitlabAPIProvider(token=token)
-
-        context["constructor_bindings"][IGitAPIProvider] = _get_provider
+        pass
 
     @check_finalized
     def build(self) -> Command:

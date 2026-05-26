@@ -111,19 +111,17 @@ def update_datasets_command(dry_run=False):
 
 def add_dataset_tag_command():
     """Command for creating a new tag for a dataset."""
-    command = Command().command(add_dataset_tag).lock_dataset().with_database(write=True)
-    return command.require_migration().with_commit(commit_only=DATASET_METADATA_PATHS)
+    pass
 
 
 def remove_dataset_tags_command():
     """Command for removing tags from a dataset."""
-    command = Command().command(remove_dataset_tags).lock_dataset().with_database(write=True)
-    return command.require_migration().with_commit(commit_only=DATASET_METADATA_PATHS)
+    pass
 
 
 def list_tags_command():
     """Command for listing a dataset's tags."""
-    return Command().command(list_dataset_tags).with_database().require_migration()
+    pass
 
 
 def pull_cloud_storage_command():
@@ -140,4 +138,4 @@ def mount_cloud_storage_command(unmount: bool):
 
 def unmount_cloud_storage_command():
     """Command for unmounting a cloud storage."""
-    return Command().command(unmount_cloud_storage).lock_dataset().with_database(write=False).require_migration()
+    pass

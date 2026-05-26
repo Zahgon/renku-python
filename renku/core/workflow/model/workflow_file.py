@@ -491,19 +491,7 @@ class StepCommandParser(nodevisitor):
 
     def visitnode(self, node):
         """Start of processing a single command token."""
-        if node.kind in ["list", "pipeline"]:
-            raise errors.ParseError(
-                f"Cannot run multiple commands/piping in step '{self.step.name}': {self.step.command}"
-            )
-        if node.kind not in ("command", "word", "redirect", "tilde", "parameter"):
-            message = self.get_node_as_string(node)
-            raise errors.ParseError(
-                f"Unsupported command token: '{message}' in step '{self.step.name}': {self.step.command}"
-            )
-
-        # NOTE: Set a marker for each node if not already set
-        if getattr(node, "processed", None) is None:
-            node.processed = False
+        pass
 
     def get_node_as_string(self, node) -> str:
         """Return user-friendly error message for ``bashlex`` nodes."""
@@ -515,240 +503,20 @@ class StepCommandParser(nodevisitor):
         NOTE: There is exactly one command node since we don't allow piping or multiple commands. Therefore, this method
         is called only once.
         """
-        if not parts:
-            message = self.get_node_as_string(node)
-            raise errors.ParseError(f"No command to parse in step '{self.step.name}': {message}")
-
-        node.processed = True
-
-        position_offset = 0
-
-        def get_position(node, increase_offset: bool = False) -> int:
-            nonlocal position_offset
-
-            value = position_offset + node.pos[0]
-            if increase_offset:
-                position_offset += 1
-
-            return value
-
-        def process_variable(token: str, node) -> bool:
-            """If token is a variable then set position for its parameter(s) and return True."""
-            # NOTE: Check for $$ which is used to escape $
-            if token.startswith("$$") or not token.startswith("$"):
-                return False
-
-            name = token.replace("$", "", 1)
-            name = self.unescape_dollar_sign(name)
-            parameter: BaseParameter
-
-            if name == "parameters":
-                for parameter in self.step.parameters:
-                    parameter.position = get_position(node, increase_offset=True)
-                    self.processed_parameters.append(parameter)
-            elif name == "inputs":
-                for parameter in self.step.inputs:
-                    parameter.position = get_position(node, increase_offset=True)
-                    self.processed_parameters.append(parameter)
-            elif name == "outputs":
-                for parameter in self.step.outputs:
-                    parameter.position = get_position(node, increase_offset=True)
-                    self.processed_parameters.append(parameter)
-            else:
-                argument = self.find_argument_by_name(name=name)
-                if not argument:
-                    raise errors.ParseError(f"Cannot find a parameter with name '{name}' in step '{self.step.name}'")
-                argument.position = get_position(node)
-                self.processed_parameters.append(argument)
-
-            return True
-
-        command: str = ""
-        command_done: bool = False
-        prefix: str = ""
-
-        for index, node in enumerate(parts):
-            # NOTE: We assume all redirections come at the end of the command. So, stop processing once reaching a
-            # ``redirect`` node. Redirects are processed separately.
-            if node.kind == "redirect":
-                break
-
-            if node.kind == "word":
-                node.processed = True
-                word = node.word
-                assert isinstance(word, str), f"Token value isn't string: {node} in step '{self.step.name}'"
-
-                if process_variable(token=word, node=node):
-                    continue
-
-                word = self.unescape_dollar_sign(word)
-
-                # NOTE: If no command has not been found yet, don't search in the outputs
-                argument = self.find_argument(
-                    prefix=prefix,
-                    value=word,
-                    search_outputs=bool(command),
-                    exclude_prefix=False,
-                )
-
-                # NOTE: Search with no ``prefix`` if we cannot find a match and command is not done yet.
-                if not argument and not command_done:
-                    argument = self.find_argument(
-                        prefix=None,
-                        value=word,
-                        search_outputs=bool(command),
-                        exclude_prefix=True,
-                    )
-
-                if argument:
-                    command_done = True
-                    prefix = ""
-                    argument.position = get_position(node)
-                    self.processed_parameters.append(argument)
-                elif word == "--":
-                    # NOTE: Command ends with we see ``--``
-                    command_done = True
-                    if prefix:
-                        command = f"{command} {prefix}"
-                        prefix = ""
-                    position = get_position(node)
-                    parameter = HiddenParameter(name=f"hidden-{position}", value=word, position=position)
-                    self.step.parameters.append(parameter)
-                    self.processed_parameters.append(parameter)
-                elif not command_done and command and not prefix:
-                    # NOTE: If a command is already found, word might be a prefix
-                    prefix = word
-                elif not command_done and command and prefix:
-                    # NOTE: Previous ``word`` wasn't a prefix, so, add it to the command
-                    command = f"{command} {prefix}"
-                    prefix = word
-                elif not command_done:
-                    command = word if not command else f"{command} {word}"
-                elif prefix:
-                    # NOTE: The prefix was (probably) a parameter that wasn't defined
-                    raise errors.ParseError(
-                        f"Cannot find an argument for '{prefix}' in step '{self.step.name}': {self.step.command}"
-                    )
-                else:
-                    prefix = word
-            elif node.kind == "tilde":
-                # NOTE: ``tilde`` nodes appear when there is a path with ``~`` (e.g. ~/data.csv)
-                node.processed = True
-
-        if prefix:
-            if not command_done:
-                command = f"{command} {prefix}"
-            else:
-                raise errors.ParseError(
-                    f"Cannot find an argument for '{prefix}' in step '{self.step.name}': {self.step.command}"
-                )
-
-        self.command = command
+        pass
 
     def visitredirect(self, node, input, type, output, heredoc):
         """Process a redirect."""
-
-        def is_parameter(node):
-            return (
-                node.output
-                and isinstance(getattr(node.output, "word", None), str)
-                and node.output.word.startswith("$")
-                and not node.output.word.startswith("$$")
-            )
-
-        if type in (">", ">|"):  # stdout or stderr
-            if input is not None and (not isinstance(input, int) or input not in (1, 2)):
-                raise errors.ParseError(
-                    f"Unsupported output redirection '{input}{type}' in step '{self.step.name}': {self.step.command}"
-                )
-
-            stream = "stdout" if input is None or input == 1 else "stderr"  # input == 2
-            parameter: Optional[BasePath]
-
-            if is_parameter(node):
-                name = node.output.word.replace("$", "", 1)
-                name = self.unescape_dollar_sign(name)
-                if name == "outputs":
-                    if len(self.step.outputs) != 1:
-                        raise errors.ParseError(
-                            f"There must be exactly one output when using '$outputs' as {stream} "
-                            f"in step '{self.step.name}'"
-                        )
-                    parameter = self.step.outputs[0]
-                else:
-                    parameter = cast(BasePath, self.find_argument_by_name(name=name, collection=self.step.outputs))
-                    if not parameter:
-                        raise errors.ParseError(
-                            f"Cannot find variable '{name}' for {stream} in step '{self.step.name}'"
-                        )
-            else:
-                path = output.word
-                parameter = self.find_output(path=path, prefix=None, exclude_prefix=False)
-                if not parameter:
-                    raise errors.ParseError(
-                        f"Cannot find '{stream}' == '{path}' in outputs in step '{self.step.name}': {self.step.command}"
-                    )
-
-            parameter.mapped_to = stream
-        elif type == "<":  # stdin
-            if is_parameter(node):
-                name = node.output.word.replace("$", "", 1)
-                name = self.unescape_dollar_sign(name)
-                if name == "inputs":
-                    if len(self.step.inputs) != 0:
-                        raise errors.ParseError(
-                            f"There must be exactly one input when using '$inputs' as stdin in step '{self.step.name}'"
-                        )
-                    parameter = self.step.inputs[0]
-                else:
-                    parameter = cast(BasePath, self.find_argument_by_name(name=name, collection=self.step.inputs))
-                    if not parameter:
-                        raise errors.ParseError(f"Cannot find variable '{name}' for stdin")
-            else:
-                path = output.word
-                parameter = self.find_input(path=path, prefix=None, exclude_prefix=False)
-                if not parameter:
-                    raise errors.ParseError(
-                        f"Cannot find 'stdin' == '{path}' in inputs in step '{self.step.name}': {self.step.command}"
-                    )
-
-            parameter.mapped_to = "stdin"
-        elif type in (">&", "<&"):
-            # NOTE: Renku metadata doesn't support a stream that is mapped to another
-            stream = f"{to_string(input, strip=True)}{type}{output}"
-            raise errors.ParseError(
-                f"Stream-to-stream redirection '{stream}' isn't supported in step '{self.step.name}': "
-                f"{self.step.command}"
-            )
-        elif type == ">>":
-            stream = f"{to_string(input, strip=True)}{type}{output}"
-            raise errors.ParseError(
-                f"Appending redirection '{stream}' is not supported in step '{self.step.name}': {self.step.command}"
-            )
-        else:
-            raise errors.ParseError(
-                f"Unsupported redirection operator '{type}' in step '{self.step.name}': {self.step.command}"
-            )
-
-        node.processed = True
-        node.output.processed = True
-
-        parameter.position = node.pos[0]
-        self.processed_parameters.append(parameter)
+        pass
 
     @staticmethod
     def unescape_dollar_sign(word: str) -> str:
         """Unescape $ in the command."""
-        return word.replace("$$", "$")
+        pass
 
     def find_argument_by_name(self, name: str, collection=None) -> Optional[BaseParameter]:
         """Find an inputs/outputs/parameters with the given name."""
-        collection = collection or itertools.chain(self.step.inputs, self.step.outputs, self.step.parameters)
-        argument = next((p for p in collection if p.name == name), None)
-        if argument:
-            self.processed_parameters.append(argument)
-
-        return argument
+        pass
 
     def find_argument(
         self, prefix: Optional[str], value: str, search_outputs: bool, exclude_prefix: bool
@@ -766,20 +534,7 @@ class StepCommandParser(nodevisitor):
         Returns:
             Optional[BaseParameter]: An Input, Output, or Parameter instance if a match is found; None otherwise.
         """
-        parameter = self.find_parameter(prefix=prefix, value=value, exclude_prefix=exclude_prefix)
-        if parameter:
-            return parameter
-
-        input = self.find_input(prefix=prefix, path=value, exclude_prefix=exclude_prefix)
-        if input:
-            return input
-
-        if search_outputs:
-            output = self.find_output(prefix=prefix, path=value, exclude_prefix=exclude_prefix)
-            if output:
-                return output
-
-        return None
+        pass
 
     def find_parameter(self, prefix: Optional[str], value: str, exclude_prefix: bool) -> Optional[Parameter]:
         """Find a parameter based on its value and prefix; adjust parameter's prefix if needed."""
@@ -794,25 +549,11 @@ class StepCommandParser(nodevisitor):
 
     def find_input(self, prefix: Optional[str], path: str, exclude_prefix: bool) -> Optional[BasePath]:
         """Search for a given path in inputs."""
-        return self.find_and_process_argument(
-            cls=Input,
-            collection=self.step.inputs,
-            prefix=prefix,
-            value=path,
-            exclude_prefix=exclude_prefix,
-            are_values_equal=are_paths_equal,
-        )
+        pass
 
     def find_output(self, prefix: Optional[str], path: str, exclude_prefix: bool) -> Optional[BasePath]:
         """Search for a given path in outputs."""
-        return self.find_and_process_argument(
-            cls=Output,
-            collection=self.step.outputs,
-            prefix=prefix,
-            value=path,
-            exclude_prefix=exclude_prefix,
-            are_values_equal=are_paths_equal,
-        )
+        pass
 
     @overload
     def find_and_process_argument(

@@ -59,85 +59,62 @@ class ProjectContext(threading.local):
     @property
     def database(self) -> "Database":
         """Current database."""
-        if not self._top.database:
-            from renku.infrastructure.database import Database
-
-            self._top.database = Database.from_path(self.database_path)
-
-        return self._top.database
+        pass
 
     @property
     def database_path(self) -> Path:
         """Path to the metadata storage directory."""
-        return self.metadata_path / DATABASE_PATH
+        pass
 
     @property
     def datadir(self) -> str:
         """Define a name of the folder for storing datasets."""
-        from renku.core.config import get_value
-        from renku.domain_model.enums import ConfigFilter
-
-        if not self._top.datadir:
-            datadir = get_value("renku", DATA_DIR_CONFIG_KEY, config_filter=ConfigFilter.LOCAL_ONLY)
-            self._top.datadir = datadir or DEFAULT_DATA_DIR
-
-        return self._top.datadir
+        pass
 
     @datadir.setter
     def datadir(self, value: str):
         """Set the current datadir."""
-        self._top.datadir = value
+        pass
 
     @property
     def dataset_images_path(self) -> Path:
         """Return a ``Path`` instance of Renku dataset metadata folder."""
-        return self.path / RENKU_HOME / DATASET_IMAGES
+        pass
 
     @property
     def project_image_pathname(self) -> Path:
         """Return the path to the project's image file."""
-        return self.path / RENKU_HOME / IMAGES / "project" / "0.png"
+        pass
 
     @property
     def dockerfile_path(self) -> Path:
         """Path to the Dockerfile."""
-        return self.path / DOCKERFILE
+        pass
 
     @property
     def ssh_authorized_keys_path(self) -> Path:
         """Path to SSH authorized keys."""
-        return self.path / ".ssh" / "authorized_keys"
+        pass
 
     @property
     def global_config_dir(self) -> str:
         """Return user's config directory."""
-        import click
-
-        return click.get_app_dir(APP_NAME, force_posix=True)
+        pass
 
     @property
     def global_config_path(self) -> Path:
         """Renku global (user's) config path."""
-        config = Path(self.global_config_dir)
-        if not config.exists():
-            config.mkdir(parents=True)
-
-        return config / CONFIG_NAME
+        pass
 
     @property
     def latest_agent(self) -> Optional[str]:
         """Returns latest agent version used in the repository."""
-        try:
-            return self.project.agent_version
-        except ValueError as e:
-            if "Project name not set" in str(e):
-                return None
-            raise
+        pass
 
     @property
     def local_config_path(self) -> Path:
         """Renku local (project) config path."""
-        return self.metadata_path / CONFIG_NAME
+        pass
 
     @property
     def lock(self):
@@ -149,19 +126,17 @@ class ProjectContext(threading.local):
     @property
     def metadata_path(self) -> Path:
         """Current project's metadata (RENKU_HOME) path."""
-        return self.path / RENKU_HOME
+        pass
 
     @property
     def path(self) -> Path:
         """Current project path."""
-        return self._top.path
+        pass
 
     @property
     def pointers_path(self) -> Path:
         """Return a ``Path`` instance of Renku pointer files folder."""
-        path = self.path / RENKU_HOME / POINTERS
-        path.mkdir(exist_ok=True)
-        return path
+        pass
 
     @property
     def project(self) -> "Project":
@@ -190,41 +165,27 @@ class ProjectContext(threading.local):
     @property
     def repository(self) -> "Repository":
         """Return current context's repository."""
-        if not self._top.repository:
-            from renku.infrastructure.repository import Repository
-
-            try:
-                self._top.repository = Repository(project_context.path)
-            except errors.GitError as e:
-                raise ValueError from e
-
-        return self._top.repository
+        pass
 
     @repository.setter
     def repository(self, value: Optional["Repository"]):
         """Set the current repository."""
-        self._top.repository = value
+        pass
 
     @property
     def template_checksums_path(self):
         """Return a ``Path`` instance to the template checksums file."""
-        return self.metadata_path / TEMPLATE_CHECKSUMS
+        pass
 
     @property
     def transaction_id(self) -> str:
         """Get a transaction id for the current context to be used for grouping git commits."""
-        if not self._top.transaction_id:
-            self._top.transaction_id = uuid.uuid4().hex
-
-        return f"\n\nrenku-transaction: {self._top.transaction_id}"
+        pass
 
     @property
     def _top(self) -> "ProjectProperties":
         """Return current context."""
-        if self._context_stack:
-            return self._context_stack[-1]
-
-        raise errors.ProjectContextError("No project context was pushed")
+        pass
 
     def has_context(self, path: Optional[Union[Path, str]] = None) -> bool:
         """Return if at least one context which is equal to path (if not None) is pushed."""

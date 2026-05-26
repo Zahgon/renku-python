@@ -98,10 +98,7 @@ class GitlabAPIProvider(IGitAPIProvider):
 
     def get_project_id(self, gitlab_url: str, namespace: str, name: str) -> Optional[str]:
         """Get a gitlab project id from namespace/name."""
-        project = self._get_project(gitlab_url, namespace, name)
-        if not project:
-            return None
-        return project.id
+        pass
 
     def _get_project(self, gitlab_url: str, namespace: str, name: str):
         """Get a gitlab project."""

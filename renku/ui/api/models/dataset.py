@@ -83,11 +83,7 @@ class Dataset:
         Returns:
             Dataset: An API ``Dataset`` wrapping a core dataset.
         """
-        self = cls()
-        self._dataset = dataset
-        self._files = [DatasetFile._from_dataset_file(f) for f in self._dataset.files]
-
-        return self
+        pass
 
     @staticmethod
     @ensure_project_context
@@ -100,12 +96,7 @@ class Dataset:
         Returns:
             List["Dataset"]: A list of all datasets in the supplied project.
         """
-        if not project.repository or not has_graph_files():
-            return []
-
-        dataset_gateway = DatasetGateway()
-
-        return [Dataset._from_dataset(d) for d in dataset_gateway.get_all_active_datasets()]
+        pass
 
     def __getattribute__(self, name):
         dataset = object.__getattribute__(self, "_dataset")
@@ -140,12 +131,7 @@ class DatasetFile:
         Returns:
             An API ``DatasetFile`` wrapping a core dataset file.
         """
-        self = cls()
-        self._dataset_file = dataset_file
-
-        self.full_path = project.path / dataset_file.entity.path
-
-        return self
+        pass
 
     def __getattribute__(self, name):
         dataset_file = object.__getattribute__(self, "_dataset_file")

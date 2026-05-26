@@ -102,7 +102,7 @@ class BaseRepository:
     @property
     def path(self) -> Path:
         """Absolute path to the repository's root."""
-        return self._path
+        pass
 
     @property
     def head(self) -> "SymbolicReference":
@@ -114,33 +114,23 @@ class BaseRepository:
     @property
     def active_branch(self) -> Optional["Branch"]:
         """Return current checked out branch."""
-        if self.head.reference is None:
-            return None
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        return Branch(self._repository, self.head.reference.path)
+        pass
 
     @property
     def branches(self) -> "BranchManager":
         """Return all branches."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        return BranchManager(self._repository)
+        pass
 
     @property
     def remotes(self) -> "RemoteManager":
         """Return all remotes."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        return RemoteManager(self._repository)
+        pass
 
     @property  # type: ignore
     @lru_cache
     def submodules(self) -> "SubmoduleManager":
         """Return a list of submodules."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        return SubmoduleManager(self._repository)
+        pass
 
     @property
     def staged_changes(self) -> List["Diff"]:
@@ -148,48 +138,27 @@ class BaseRepository:
 
         NOTE: This can be implemented by ``git diff --cached --name-status -z``.
         """
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        try:
-            diff = self._repository.index.diff("HEAD", ignore_submodules=True)
-            return [Diff.from_diff(d) for d in diff]
-        except (git.BadName, git.BadObject, git.GitError) as e:  # type: ignore
-            raise errors.GitError("Cannot get staged changes") from e
+        pass
 
     @property
     def tags(self) -> "TagManager":
         """Return all available tags."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        return TagManager(self._repository)
+        pass
 
     @property
     def unstaged_changes(self) -> List["Diff"]:
         """Return a list of changes that are not staged."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        try:
-            diff = self._repository.index.diff(None, ignore_submodules=True)
-            return [Diff.from_diff(d) for d in diff]
-        except (git.BadName, git.BadObject, git.GitError) as e:  # type: ignore
-            raise errors.GitError("Cannot get modified changes") from e
+        pass
 
     @property
     def unmerged_blobs(self) -> Dict[str, List[Tuple[int, "Object"]]]:
         """Return a map of path to stage and blob for unmerged blobs in the current index."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        return {
-            str(path): [(e[0], Object.from_object(e[1])) for e in values]
-            for path, values in self._repository.index.unmerged_blobs().items()
-        }
+        pass
 
     @property
     def untracked_files(self) -> List[str]:
         """Return the list of untracked files."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-        return self._repository.untracked_files
+        pass
 
     @property
     def files(self) -> List[str]:
@@ -201,7 +170,7 @@ class BaseRepository:
     @property
     def all_files(self) -> List[str]:
         """Return absolute paths of all files in the index and untracked files."""
-        return [os.path.join(self.path, path) for path in itertools.chain(self.files, self.untracked_files)]
+        pass
 
     @property
     def lfs(self) -> "LFS":
@@ -217,7 +186,7 @@ class BaseRepository:
 
     def get_historical_changes_patch(self, path: Union[Path, str]) -> List[str]:
         """Return a patch of all changes to a file."""
-        return self.run_git_command("log", "--", str(path), patch=True, follow=True).splitlines()
+        pass
 
     def add(self, *paths: Union[Path, str], force: bool = False, all: bool = False) -> None:
         """Add a list of files to be committed to the VCS."""
@@ -297,12 +266,7 @@ class BaseRepository:
 
     def contains(self, path: Union[Path, str]) -> bool:
         """Return True if path is tracked in the repository."""
-        try:
-            self.run_git_command("ls-files", "--error-unmatch", str(path))
-        except errors.GitCommandError:
-            return False
-        else:
-            return True
+        pass
 
     def move(self, *sources: Union[Path, str], destination: Union[Path, str], force: bool = False):
         """Move source files to the destination."""
@@ -450,21 +414,7 @@ class BaseRepository:
 
     def get_revisions_paths(self, *checksums: str) -> List[Tuple[Optional[str], Optional[str]]]:
         """Return a revision:path tuple for each checksum so that revision contains the given blob with the checksum."""
-
-        def parse_output(output) -> Tuple[Optional[str], Optional[str]]:
-            if output.lstrip().startswith("fatal:"):
-                return None, None
-            else:
-                return output.split(":", maxsplit=1)
-
-        outputs = []
-        for batch in split_paths(*checksums):
-            try:
-                outputs.extend(self.run_git_command("describe", "--always", *batch).split(os.linesep))
-            except errors.GitCommandError:
-                outputs.extend(["fatal:"] * len(batch))
-
-        return [parse_output(o) for o in outputs]
+        pass
 
     def get_sizes(self, *checksums: str) -> List[Optional[str]]:
         """Return size of blobs given their checksum."""
@@ -1120,8 +1070,7 @@ class Submodule(BaseRepository):
     @classmethod
     def from_submodule(cls, parent: git.Repo, submodule: git.Submodule) -> "Submodule":  # type: ignore
         """Create an instance from a git submodule."""
-        path = Path(parent.working_dir) / submodule.path  # type: ignore
-        return cls(parent=parent, name=submodule.name, path=path, url=submodule.url)
+        pass
 
     def __str__(self) -> str:
         return self.name
@@ -1146,12 +1095,12 @@ class Submodule(BaseRepository):
     @property
     def relative_path(self) -> Path:
         """Relative submodule's path to its parent repository."""
-        return self._path.relative_to(self._parent.working_dir)  # type: ignore
+        pass
 
     @property
     def url(self) -> str:
         """Return submodule's url."""
-        return self._url
+        pass
 
 
 class SubmoduleManager:
@@ -1168,13 +1117,7 @@ class SubmoduleManager:
 
     def _get_submodule(self, submodule: git.Submodule) -> Submodule:  # type: ignore
         """Get a submodule from local cache."""
-        if self._repository is None:
-            raise errors.ParameterError("Repository not set.")
-
-        if submodule.name not in self._submodule_cache:
-            submodule_result = Submodule.from_submodule(self._repository, submodule)
-            self._submodule_cache[submodule.name] = submodule_result
-        return self._submodule_cache[submodule.name]
+        pass
 
     def __getitem__(self, name: str) -> Submodule:
         if self._repository is None:
@@ -1274,12 +1217,12 @@ class DiffLine(NamedTuple):
     @property
     def deleted(self) -> bool:
         """True if line was deleted."""
-        return self.change_type == DiffLineChangeType.DELETED
+        pass
 
     @property
     def added(self) -> bool:
         """True if line was added."""
-        return self.change_type == DiffLineChangeType.ADDED
+        pass
 
 
 class DiffChangeType(Enum):
@@ -1343,12 +1286,12 @@ class Diff(NamedTuple):
     @property
     def deleted(self) -> bool:
         """True if file was deleted."""
-        return self.change_type == DiffChangeType.DELETED
+        pass
 
     @property
     def added(self) -> bool:
         """True if file was added."""
-        return self.change_type == DiffChangeType.ADDED
+        pass
 
 
 class Commit:
@@ -1383,51 +1326,47 @@ class Commit:
     @property
     def hexsha(self) -> str:
         """Commit sha."""
-        return self._hexsha
+        pass
 
     @property
     def message(self) -> str:
         """Commit message."""
-        return self._commit.message
+        pass
 
     @property
     def author(self) -> Actor:
         """Author of the commit."""
-        return self._author
+        pass
 
     @property
     def committer(self) -> Actor:
         """Committer of the commit."""
-        return self._committer
+        pass
 
     @property
     def committed_datetime(self) -> datetime:
         """Commit date."""
-        return self._commit.committed_datetime
+        pass
 
     @property
     def authored_datetime(self) -> datetime:
         """Commit authored date."""
-        return self._commit.authored_datetime
+        pass
 
     @property
     def parents(self) -> List["Commit"]:
         """List of commit parents."""
-        result = []
-
-        for p in self._commit.parents:
-            result.append(Commit.from_commit(self._repository, p))
-        return result
+        pass
 
     @property
     def tree(self) -> Dict[str, Object]:
         """Return all objects in the commit's tree."""
-        return {o.path: Object.from_object(o) for o in self._commit.tree.traverse()}
+        pass
 
     @property
     def root(self) -> bool:
         """Return True if this commit is the root commit."""
-        return len(self._commit.parents) == 0
+        pass
 
     def get_changes(
         self,
@@ -1512,7 +1451,7 @@ class Reference:
     @classmethod
     def from_reference(cls: Type[T], repository: git.Repo, reference: git.Reference) -> T:
         """Create an instance from a git reference."""
-        return cls(repository, reference.path)
+        pass
 
     def __eq__(self, other: Any) -> bool:
         return self.path == getattr(other, "path", _MARKER)
@@ -1537,7 +1476,7 @@ class Reference:
     @property
     def path(self) -> str:
         """Reference path."""
-        return self._reference.path
+        pass
 
     @property
     def name(self) -> str:
@@ -1555,15 +1494,12 @@ class SymbolicReference(Reference):
     @property
     def reference(self) -> Optional[Reference]:
         """Return the reference that this object points to."""
-        try:
-            return Reference.from_reference(repository=self._repository, reference=self._reference.reference)
-        except (git.GitError, TypeError):
-            return None
+        pass
 
     @property
     def detached(self) -> bool:
         """True if the reference is to a commit and not a branch."""
-        return self._reference.is_detached
+        pass
 
 
 class RemoteReference(Reference):
@@ -1591,11 +1527,7 @@ class Branch(Reference):
     @property
     def remote_branch(self) -> Optional[RemoteReference]:
         """Return the remote branch if any."""
-        remote_reference = self._reference.tracking_branch()
-        if remote_reference:
-            return RemoteReference.from_reference(repository=self._repository, reference=remote_reference)
-
-        return None
+        pass
 
 
 class BranchManager:
@@ -1668,7 +1600,7 @@ class Remote:
     @property
     def references(self) -> List["RemoteReference"]:
         """Return a list of remote references."""
-        return [RemoteReference.from_reference(self._repository, r) for r in self._remote.refs]
+        pass
 
     @property
     def name(self) -> str:
@@ -1678,10 +1610,7 @@ class Remote:
     @property
     def url(self) -> Optional[str]:
         """Remote's  URL."""
-        try:
-            return self._remote.url
-        except git.GitError:
-            return None
+        pass
 
     def is_valid(self) -> bool:
         """Return True if remote exists."""

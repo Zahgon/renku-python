@@ -172,43 +172,23 @@ class IssueFromTraceback(RenkuExceptionsHandler):
 
     def _format_issue_title(self):
         """Return formatted title."""
-        return textwrap.shorten("cli: renku " + " ".join(sys.argv[1:]), width=50)
+        pass
 
     def _format_issue_body(self, limit=-5):
         """Return formatted body."""
-        from renku import __version__
-
-        re_paths = r"(" + r"|".join([path or os.getcwd() for path in sys.path]) + r")"
-        tb = re.sub(re_paths, "[...]", traceback.format_exc(limit=limit))
-
-        return (
-            "## Describe the bug\nA clear and concise description.\n\n"
-            "## Details\n"
-            "*Please verify and redact the details.*\n\n"
-            "**Renku version:** " + __version__ + "\n"
-            "**OS:** " + platform.system() + " (" + platform.version() + ")\n"
-            "**Python:** " + platform.python_version() + "\n\n"
-            "### Traceback\n\n```\n" + tb + "```\n\n"
-            "## Additional context\nAdd any other context about the problem."
-        )
+        pass
 
     def _format_issue_url(self):
         """Format full issue URL."""
-        query = urlencode({"title": self._format_issue_title(), "body": self._format_issue_body()})
-        return self.REPO_URL + self.ISSUE_SUFFIX + "?" + query
+        pass
 
     def _process_open(self):
         """Open link in a browser."""
-        click.launch(self._format_issue_url())
-        if not click.confirm("Did it work?", default=True):
-            click.echo()
-            self._process_print()
-            click.secho("\nOpen the line manually and copy the text above\n", fg=color.YELLOW)
-            click.secho("  " + self.REPO_URL + self.ISSUE_SUFFIX + "\n", bold=True)
+        pass
 
     def _process_print(self):
         """Print link in a console."""
-        click.echo(self._format_issue_body(limit=None))
+        pass
 
     def _process_ignore(self):
         """Print original exception in a console."""

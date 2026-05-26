@@ -55,7 +55,7 @@ def show_config(user_data, cache):
       tags:
         - config
     """
-    return ShowConfigCtrl(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @config_blueprint.route("/config.set", methods=["POST"], provide_automatic_options=False, versions=ALL_VERSIONS)
@@ -84,4 +84,4 @@ def set_config(user_data, cache):
       tags:
         - config
     """
-    return SetConfigCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass

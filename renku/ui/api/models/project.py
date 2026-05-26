@@ -87,12 +87,12 @@ class Project:
     @property
     def repository(self) -> Optional["Repository"]:
         """Return the Repository instance."""
-        return self._repository
+        pass
 
     @property
     def path(self) -> Path:
         """Absolute path to project's root directory."""
-        return self._path
+        pass
 
     def status(self, paths: Optional[List[Union[Path, str]]] = None, ignore_deleted: bool = False) -> StatusResult:
         """Return status of a project.

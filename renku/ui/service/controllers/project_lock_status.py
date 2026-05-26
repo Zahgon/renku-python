@@ -45,7 +45,7 @@ class ProjectLockStatusCtrl(ServiceCtrl, RenkuOperationMixin):
     @property
     def context(self):
         """Controller operation context."""
-        return self.ctx
+        pass
 
     def get_lock_status(self) -> bool:
         """Return True if a project is write-locked."""

@@ -55,19 +55,4 @@ class CompositePlanSchema(JsonLDSchema):
         Note: since DateField uses `strftime` as format, which only supports timezone info without a colon
         e.g. `+0100` instead of `+01:00`, we have to deal with milliseconds manually instead of using a format string.
         """
-
-        def _replace_times(obj):
-            obj.unfreeze()
-            obj.date_created = obj.date_created.replace(microsecond=0)
-            obj.date_modified = obj.date_modified.replace(microsecond=0)
-            if obj.date_removed:
-                obj.date_removed = obj.date_removed.replace(microsecond=0)
-            obj.freeze()
-
-        if many:
-            for obj in objs:
-                _replace_times(obj)
-            return objs
-
-        _replace_times(objs)
-        return objs
+        pass

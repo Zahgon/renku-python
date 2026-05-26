@@ -39,22 +39,7 @@ class WorkflowFilePlanSchema(PlanSchema):
     @marshmallow.pre_dump(pass_many=True)
     def fix_ids(self, objs: Union[WorkflowFilePlan, List[WorkflowFilePlan]], many, **kwargs):
         """Renku up to 2.4.1 had a bug that created wrong ids for workflow file entities, this fixes those on export."""
-
-        def _replace_id(obj):
-            obj.unfreeze()
-            obj.id = obj.id.replace("//plans/", "/")
-
-            for child in chain(obj.inputs, obj.outputs, obj.parameters):
-                child.id = child.id.replace("//plans/", "/")
-            obj.freeze()
-
-        if many:
-            for obj in objs:
-                _replace_id(obj)
-            return objs
-
-        _replace_id(objs)
-        return objs
+        pass
 
 
 class WorkflowFileCompositePlanSchema(CompositePlanSchema):
@@ -73,16 +58,4 @@ class WorkflowFileCompositePlanSchema(CompositePlanSchema):
     @marshmallow.pre_dump(pass_many=True)
     def fix_ids(self, objs, many, **kwargs):
         """Renku up to 2.4.1 had a bug that created wrong ids for workflow file entities, this fixes those on export."""
-
-        def _replace_id(obj):
-            obj.unfreeze()
-            obj.id = obj.id.replace("//plans/", "/")
-            obj.freeze()
-
-        if many:
-            for obj in objs:
-                _replace_id(obj)
-            return objs
-
-        _replace_id(objs)
-        return objs
+        pass

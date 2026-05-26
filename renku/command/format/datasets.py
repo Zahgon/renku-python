@@ -30,21 +30,9 @@ def tabular(datasets, *, columns=None):
     Returns:
         String representation of datasets in tabular form.
     """
-    from renku.command.format.tabulate import tabulate
-
-    if not columns:
-        columns = "id,date_created,name,creators,tags,version"
-
-    datasets = [DynamicProxy(d) for d in datasets]
-    _create_dataset_short_description(datasets)
-
-    return tabulate(collection=datasets, columns=columns, columns_mapping=DATASETS_COLUMNS)
+    pass
 
 
-def _create_dataset_short_description(datasets):
-    for dataset in datasets:
-        lines = textwrap.wrap(dataset.description, width=64, max_lines=5) if dataset.description else []
-        dataset.short_description = "\n".join(lines)
 
 
 def jsonld(datasets, **kwargs):
@@ -56,11 +44,7 @@ def jsonld(datasets, **kwargs):
     Returns:
         String of datasets in JSON-LD format.
     """
-    from renku.command.format.json import dumps
-    from renku.command.schema.dataset import dump_dataset_as_jsonld
-
-    data = [dump_dataset_as_jsonld(dataset) for dataset in datasets]
-    return dumps(data, indent=2)
+    pass
 
 
 def json(datasets, **kwargs):

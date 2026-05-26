@@ -31,12 +31,7 @@ def requires_identity(f):
     @wraps(f)
     def decorated_function(*args, **kws):
         """Represents decorated function."""
-        try:
-            user_identity = RequiredIdentityHeaders().load(request.headers)
-        except (ValidationError, KeyError) as e:
-            raise UserAnonymousError(e)
-
-        return f(user_identity, *args, **kws)
+        pass
 
     return decorated_function
 
@@ -47,8 +42,7 @@ def optional_identity(f):
     @wraps(f)
     def decorated_function(*args, **kws):
         """Represents decorated function."""
-        user_identity = OptionalIdentityHeaders().load(request.headers)
-        return f(user_identity, *args, **kws)
+        pass
 
     return decorated_function
 
@@ -60,7 +54,7 @@ def requires_cache(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         """Represents decorated function."""
-        return f(cache, *args, **kwargs)
+        pass
 
     return decorated_function
 
@@ -71,18 +65,6 @@ def accepts_json(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         """Represents decorated function."""
-        content_type = "application/json"
-        wrong_type = False
-        if "Content-Type" not in request.headers:
-            wrong_type = True
-        else:
-            header_check = request.headers["Content-Type"] == content_type
-            if not request.is_json or not header_check:
-                wrong_type = True
-
-        if wrong_type:
-            raise ProgramContentTypeError(request.headers.get("Content-Type"), content_type)
-
-        return f(*args, **kwargs)
+        pass
 
     return decorated_function

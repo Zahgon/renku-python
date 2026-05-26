@@ -42,4 +42,4 @@ def versions_list():
       tags:
         - version
     """
-    return VersionsListCtrl().to_response()
+    pass

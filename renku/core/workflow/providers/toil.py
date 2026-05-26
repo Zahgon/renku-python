@@ -61,14 +61,14 @@ class AbstractToilJob(Job):
 
     def set_input_files(self, input_files: Dict[str, Any]):
         """Set the location of inputs that are available in the original project."""
-        self._input_files = input_files
+        pass
 
     def add_input_promise(self, promise: Dict[str, FileID]):
         """Adds a given job's output promise.
 
         The promise of a job contains its output locations in the global storage.
         """
-        self._parents_promise.append(promise)
+        pass
 
     def run(self, storage):
         """Executing of a renku ``Plan``."""
@@ -233,8 +233,7 @@ def _upload_files(
 
 def import_file_wrapper(storage: AbstractFileStore, file_path: str) -> FileID:
     """Wrap importFile accept file:// URIs."""
-    file_uri = file_path if ":/" in file_path else f"file://{file_path}"
-    return storage.importFile(file_uri)
+    pass
 
 
 def process_children(
@@ -245,37 +244,12 @@ def process_children(
     storage: AbstractFileStore,
 ):
     """Recursively process children of a workflow."""
-    outputs = list()
-    import_function = functools.partial(import_file_wrapper, storage)
-    for child in nx.neighbors(dag, parent.workflow):
-        child_job = jobs[id(child)]
-        file_metadata = _upload_files(import_function, child.inputs, basedir)
-        child_job.set_input_files(file_metadata)
-        child_job.add_input_promise(parent.rv())
-        outputs.append(parent.addFollowOn(child_job).rv())
-        outputs += process_children(child_job, dag, jobs, basedir, storage)
-    return outputs
+    pass
 
 
 def initialize_jobs(job, basedir, dag, docker_config):
     """Creates the Toil execution plan for the given workflow DAG."""
-    job.fileStore.logToMaster("executing renku DAG")
-    outputs = list()
-    if docker_config:
-        job.fileStore.logToMaster("executing with Docker")
-        jobs = {id(n): DockerToilJob(n, docker_config) for n in dag.nodes}
-    else:
-        jobs = {id(n): SubprocessToilJob(n) for n in dag.nodes}
-    import_function = functools.partial(import_file_wrapper, job.fileStore)
-    children = next(nx.topological_generations(dag))
-    for workflow in children:
-        child_job = jobs[id(workflow)]
-        file_metadata = _upload_files(import_function, workflow.inputs, basedir)
-        child_job.set_input_files(file_metadata)
-        outputs.append(job.addChild(child_job).rv())
-        outputs += process_children(child_job, dag, jobs, basedir, job.fileStore)
-
-    return outputs
+    pass
 
 
 class ToilProvider(IWorkflowProvider):
@@ -289,50 +263,4 @@ class ToilProvider(IWorkflowProvider):
     @hookimpl
     def workflow_execute(self, dag: nx.DiGraph, basedir: Path, config: Dict[str, Any]):
         """Executes a given workflow DAG using Toil."""
-        tmpdir = (basedir / RENKU_HOME / RENKU_TMP).resolve()
-        if not tmpdir.exists():
-            tmpdir.mkdir()
-        options = Job.Runner.getDefaultOptions(str(tmpdir / uuid.uuid4().hex))
-        options.logLevel = "ERROR"
-        options.clean = "always"
-
-        config = config or {}
-        docker_config = config.pop("docker", {})
-        if docker_config and "image" not in docker_config:
-            raise errors.ConfigurationError("Docker configuration must provide an 'image' property")
-
-        if config:
-            for k, v in config.items():
-                setattr(options, k, v)
-
-        outputs = list()
-        try:
-            with Toil(options) as toil:
-                root_job = Job.wrapJobFn(initialize_jobs, basedir, dag, docker_config)
-                job_outputs = toil.start(root_job)
-
-                num_outputs = sum(map(lambda x: len(x.values()), job_outputs))
-                with progressbar(length=num_outputs, label="Moving outputs") as bar:
-                    for collection in job_outputs:
-                        for name, fid in collection.items():
-                            if isinstance(fid, dict):
-                                directory = basedir / name
-                                if directory.exists():
-                                    shutil.rmtree(str(directory))
-                                directory.mkdir()
-
-                                for path, file_id in fid.items():
-                                    destination = (basedir / path).absolute()
-                                    destination.parent.mkdir(parents=True, exist_ok=True)
-                                    toil.exportFile(file_id, str(destination))
-                                    outputs.append(path)
-                            else:
-                                destination = (basedir / name).absolute()
-                                destination.parent.mkdir(parents=True, exist_ok=True)
-                                toil.exportFile(fid, str(destination))
-                                outputs.append(name)
-                            bar.update(1)
-        except FailedJobsException as e:
-            raise WorkflowExecuteError(e.msg)
-
-        return outputs
+        pass

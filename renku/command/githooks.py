@@ -26,4 +26,4 @@ def install_githooks_command():
 
 def uninstall_githooks_command():
     """Command to uninstall Git hooks."""
-    return Command().command(uninstall_githooks)
+    pass

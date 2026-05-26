@@ -30,13 +30,7 @@ def echo_via_pager(*args, **kwargs):
 
     NOTE: The feature is available only on ``less``-based pager.
     """
-    restore = "LESS" not in os.environ
-    try:
-        os.environ.setdefault("LESS", "-iXFR")
-        click.echo_via_pager(*args, **kwargs)
-    finally:
-        if restore:
-            os.environ.pop("LESS", None)
+    pass
 
 
 progressbar = functools.partial(  # type: ignore
@@ -46,9 +40,9 @@ progressbar = functools.partial(  # type: ignore
 
 def yellow_text(text: str) -> str:
     """Return text in yellow."""
-    return click.style(text, fg="yellow")
+    pass
 
 
 def red_text(text: str) -> str:
     """Return text in red."""
-    return click.style(text, fg="red")
+    pass

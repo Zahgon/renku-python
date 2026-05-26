@@ -91,20 +91,11 @@ class LocalRepositoryCache(IRepositoryCache):
 
     def evict(self, project: Project):
         """Evict a project from cache."""
-        try:
-            with project.write_lock():
-                service_log.debug(f"purging project {project.project_id}:{project.name}")
-                project.purge()
-        except FileNotFoundError:
-            project.delete()
-        except Exception as e:
-            service_log.error(f"Couldn't purge project {project.project_id}:{project.name} from cache", exc_info=e)
+        pass
 
     def evict_expired(self):
         """Evict expired projects from cache."""
-        for project in Project.all():
-            if project.ttl_expired():
-                self.evict(project)
+        pass
 
     def _update_project_access_date(self, project: Project):
         """Update the access date of the project to current datetime."""

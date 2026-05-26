@@ -19,6 +19,4 @@ from renku.command.command_builder.command import Command
 
 def list_storage_command():
     """Command to list configured cloud storage."""
-    from renku.core.storage import list_storage
-
-    return Command().command(list_storage).with_database().require_login().with_gitlab_api().with_storage_api()
+    pass

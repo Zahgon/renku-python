@@ -88,8 +88,7 @@ class FileUploadRequest(ArchiveSchema):
     @validates_schema
     def validate_requires(self, data, **kwargs):
         """Validate chunk upload data."""
-        if data.get("dzuuid") is not None and ("dzchunkindex" not in data or "dztotalchunkcount" not in data):
-            raise ValidationError("'dzchunkindex' and 'dztotalchunkcount' are required when 'dzuuid' is set.")
+        pass
 
 
 class FileUploadResponse(Schema):
@@ -152,59 +151,21 @@ class ProjectCloneContext(RepositoryCloneRequest):
     @pre_load()
     def set_missing_id(self, data, **kwargs):
         """Set project_id when missing."""
-        if not data.get("project_id"):
-            data["project_id"] = uuid.uuid4().hex
-
-        return data
+        pass
 
     @pre_load()
     def set_owner_name(self, data, **kwargs):
         """Set owner and name fields."""
-        try:
-            git_url = GitURL.parse(data["git_url"])
-        except UnicodeError as e:
-            raise ValidationError("`git_url` contains unsupported characters") from e
-        except errors.InvalidGitURL as e:
-            raise ValidationError("Invalid `git_url`") from e
-
-        if git_url.owner is None:
-            raise ValidationError("Invalid `git_url`")
-        data["owner"] = git_url.owner
-
-        if git_url.name is None:
-            raise ValidationError("Invalid `git_url`")
-        data["name"] = git_url.name
-        data["slug"] = normalize_to_ascii(data["name"])
-
-        return data
+        pass
 
     def format_url(self, data):
         """Format url with auth."""
-        git_url = urlparse(data["git_url"])
-
-        url = "oauth2:{}@{}".format(data["token"], git_url.netloc)
-        return git_url._replace(netloc=url).geturl()
+        pass
 
     @post_load
     def finalize_data(self, data, **kwargs):
         """Finalize data."""
-        data["url_with_auth"] = self.format_url(data)
-
-        if not data["depth"]:
-            # NOTE: In case of `depth=None` or `depth=0` we set to default depth.
-            data["depth"] = PROJECT_CLONE_DEPTH_DEFAULT
-
-        try:
-            depth = int(data["depth"])
-
-            if depth < 0:
-                # NOTE: In case of `depth<0` we remove the depth limit.
-                data["depth"] = None
-
-        except ValueError:
-            data["depth"] = PROJECT_CLONE_DEPTH_DEFAULT
-
-        return data
+        pass
 
 
 class ProjectCloneResponse(Schema):
@@ -284,12 +245,7 @@ class ProjectCompatibilityResponse(OneOfSchema):
 
     def get_obj_type(self, obj):
         """Get type from object."""
-        from renku.command.migrate import CoreStatusResult
-
-        if isinstance(obj, CoreStatusResult) or (isinstance(obj, dict) and "userMessage" not in obj):
-            return "detail"
-
-        return "error"
+        pass
 
 
 class DockerfileStatusResponseDetail(Schema):
@@ -316,12 +272,7 @@ class DockerfileStatusResponse(OneOfSchema):
 
     def get_obj_type(self, obj):
         """Get type from object."""
-        from renku.command.migrate import DockerfileStatusResult
-
-        if isinstance(obj, DockerfileStatusResult) or (isinstance(obj, dict) and "userMessage" not in obj):
-            return "detail"
-
-        return "error"
+        pass
 
 
 class TemplateStatusResponseDetail(Schema):
@@ -369,12 +320,7 @@ class TemplateStatusResponse(OneOfSchema):
 
     def get_obj_type(self, obj):
         """Get type from object."""
-        from renku.command.migrate import TemplateStatusResult
-
-        if isinstance(obj, TemplateStatusResult) or (isinstance(obj, dict) and "userMessage" not in obj):
-            return "detail"
-
-        return "error"
+        pass
 
 
 class ProjectMigrationCheckResponse(GitUrlResponseMixin):

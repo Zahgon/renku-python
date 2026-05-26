@@ -63,7 +63,7 @@ def list_datasets_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsListCtrl(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @dataset_blueprint.route(
@@ -91,7 +91,7 @@ def list_dataset_files_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsFilesListCtrl(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @dataset_blueprint.route(
@@ -122,7 +122,7 @@ def add_file_to_dataset_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsAddFileCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @dataset_blueprint.route(
@@ -153,7 +153,7 @@ def create_dataset_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsCreateCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @dataset_blueprint.route(
@@ -183,7 +183,7 @@ def remove_dataset_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsRemoveCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @dataset_blueprint.route(
@@ -213,7 +213,7 @@ def import_dataset_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsImportCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @dataset_blueprint.route(
@@ -246,7 +246,7 @@ def edit_dataset_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsEditCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @dataset_blueprint.route(
@@ -277,7 +277,7 @@ def unlink_file_view(user_data, cache):
       tags:
         - datasets
     """
-    return DatasetsUnlinkCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 dataset_blueprint = add_v1_specific_dataset_endpoints(dataset_blueprint)

@@ -48,7 +48,7 @@ class Agent(Slots):
     @property
     def full_identity(self):
         """Return the identity of this Agent."""
-        return f"{self.name} <{self.id}>"
+        pass
 
 
 class SoftwareAgent(Agent):
@@ -151,17 +151,9 @@ class Person(Agent):
     @property
     def short_name(self):
         """Gives full name in short form."""
-        names = self.name.split()
-        if len(names) == 1:
-            return self.name
-
-        last_name = names[-1]
-        initials = [name[0] for name in names]
-        initials.pop()
-
-        return "{}.{}".format(".".join(initials), last_name)
+        pass
 
     @property
     def full_identity(self):
         """Return name, email, and affiliation."""
-        return self.get_full_identity(self.email, self.affiliation, self.name)
+        pass

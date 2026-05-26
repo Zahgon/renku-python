@@ -287,31 +287,7 @@ def update_template(force, interactive, dry_run):
 )
 def validate_template(ctx, json_format, reference, source):
     """Validate a template repository and check for common issues."""
-    from renku.command.template import validate_templates_command
-
-    result = validate_templates_command().build().execute(source=source, reference=reference).output
-
-    if json_format:
-        click.echo(json.dumps(result))
-    else:
-        if result["warnings"]:
-            click.secho("Manifest Warnings:", fg="yellow")
-            for warning in result["warnings"]:
-                click.secho(f"\t{warning}", fg="yellow")
-        if result["manifest"]:
-            click.secho(f"Manifest Errors:\n\t{result['manifest']}", fg="red")
-        if result["templates"]:
-            click.secho("Template Errors:", fg="red")
-
-            for template_id, messages in result["templates"].items():
-                click.secho(f"\t{template_id}:", fg="red")
-
-                for message in messages:
-                    click.secho(f"\t\t{message}", fg="red")
-        if result["valid"]:
-            click.secho("OK", fg=color.GREEN)
-    if not result["valid"]:
-        ctx.exit(1)
+    pass
 
 
 def _print_template(template: "TemplateViewModel"):

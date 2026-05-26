@@ -95,7 +95,7 @@ class _PathBase(PathLike):
     @property
     def path(self) -> Path:
         """Return path of file."""
-        return self._path
+        pass
 
 
 class Parameter:

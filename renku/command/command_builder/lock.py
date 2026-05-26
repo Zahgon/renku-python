@@ -30,10 +30,7 @@ class ProjectLock(Command):
 
     def _pre_hook(self, builder: Command, context: dict, *args, **kwargs) -> None:
         """Lock the project."""
-        if "stack" not in context:
-            raise ValueError(f"{self.__class__.__name__} builder needs a stack to be set.")
-
-        context["stack"].enter_context(project_context.lock)
+        pass
 
     @check_finalized
     def build(self) -> Command:

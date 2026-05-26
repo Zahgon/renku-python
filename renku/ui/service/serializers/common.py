@@ -33,21 +33,12 @@ class RemoteRepositoryBaseSchema(Schema):
     @pre_load
     def normalize_url(self, data, **_):
         """Remove ``.git`` extension from the git url."""
-        if "git_url" in data and data["git_url"]:
-            data["git_url"] = normalize_git_url(data["git_url"])
-
-        return data
+        pass
 
     @validates("git_url")
     def validate_git_url(self, value):
         """Validates git url."""
-        if value:
-            try:
-                yagup.parse(value)
-            except yagup.exceptions.InvalidURL as e:
-                raise UserRepoUrlInvalidError(e, "Invalid `git_url`")
-
-        return value
+        pass
 
 
 class RemoteRepositorySchema(RemoteRepositoryBaseSchema):
@@ -58,13 +49,7 @@ class RemoteRepositorySchema(RemoteRepositoryBaseSchema):
     @pre_load
     def set_branch_from_ref(self, data, **_):
         """Set `branch` field from `ref` if present."""
-        if "ref" in data and not data.get("branch"):
-            # Backward compatibility: branch and ref were both used. Let's keep branch as the exposed field
-            # even if internally it gets converted to "ref" later.
-            data["branch"] = data["ref"]
-            del data["ref"]
-
-        return data
+        pass
 
 
 class GitCommitSHA:

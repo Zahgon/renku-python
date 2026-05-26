@@ -65,7 +65,7 @@ class ExternalProvider(ProviderApi, StorageProviderInterface, AddProviderInterfa
     @property
     def path(self) -> str:
         """Return External path."""
-        return self.uri
+        pass
 
     def get_metadata(
         self, uri: str, destination: Path, dataset_add_action: DatasetAddAction = DatasetAddAction.NONE, **_

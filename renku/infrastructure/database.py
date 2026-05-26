@@ -442,13 +442,7 @@ class Database:
         Args:
             object(persistent.Persistent): The object to set the state on.
         """
-        deal.disable(warn=False)
-        data = self._storage.load(filename=self._get_filename_from_oid(object._p_oid))
-        self._reader.set_ghost_state(object, data)
-        object._p_serial = PERSISTED
-        if isinstance(object, Persistent):
-            object.freeze()
-        deal.enable()
+        pass
 
     def commit(self):
         """Commit modified and new objects."""
@@ -496,8 +490,7 @@ class Database:
         Args:
             object: The object to read.
         """
-        assert object._p_jar is self
-        assert object._p_oid is not None
+        pass
 
     def oldstate(self, object, tid):
         """See ``persistent.interfaces.IPersistentDataManager::oldstate``."""
@@ -655,7 +648,7 @@ class Index(persistent.Persistent):
     @property
     def object_type(self) -> type:
         """Return Index's object_type."""
-        return self._object_type
+        pass
 
     def get(self, key, default=None):
         """Return an entry based on its key.
@@ -743,7 +736,7 @@ class Index(persistent.Persistent):
         Returns:
             A key for object.
         """
-        return self._verify_and_get_key(object=object, key_object=key_object, key=None, missing_key_object_ok=False)
+        pass
 
     def _verify_and_get_key(
         self, *, object: persistent.Persistent, key_object, key, missing_key_object_ok, verify=True

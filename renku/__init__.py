@@ -45,20 +45,15 @@ class LoaderWrapper(importlib.abc.Loader):
 
         Needs to be patched with target name to bypass check in python for names having to match.
         """
-        target_name = self.original_namespace + fullname[len(self.additional_namespace) :]
-        return self.wrapped_loader.get_code(target_name)
+        pass
 
     def create_module(self, spec):
         """Create a module from spec."""
-        if spec.name in sys.modules:
-            # NOTE: Original name was already loaded, no need for going through all of importlib
-            return sys.modules[spec.name]
-        return self.wrapped_loader.create_module(spec)
+        pass
 
     def exec_module(self, module):
         """Load the module using the wrapped loader."""
-        self.wrapped_loader.exec_module(module)
-        sys.modules[self.additional_namespace] = module
+        pass
 
     def __getattr__(self, name):
         """Forward all calls to wrapped loader except for one implemented here."""
@@ -80,29 +75,7 @@ class DeprecatedImportInterceptor(importlib.abc.MetaPathFinder):
 
     def find_spec(self, fullname, path, target=None):
         """Find the spec for a namespace."""
-        match = next((n for n in self.package_redirects if fullname.startswith(n)), None)
-        if match is not None:
-            if match == fullname and self.package_redirects[match][1]:
-                warnings.warn(
-                    f"The {fullname} module has moved to {self.package_redirects[match][0]} and is deprecated",
-                    DeprecationWarning,
-                    stacklevel=2,
-                )
-            try:
-                subpath = fullname[len(match) :]
-                target_name = self.package_redirects[match][0] + subpath
-
-                sys.meta_path = [x for x in sys.meta_path if x is not self]
-                spec = importlib.util.find_spec(target_name)
-                if spec is None:
-                    return None
-
-                spec.loader = LoaderWrapper(spec.loader, fullname, target_name)
-            finally:
-                sys.meta_path.insert(0, self)
-            return spec
-
-        return None
+        pass
 
 
 # NOTE: Patch python import machinery with custom loader

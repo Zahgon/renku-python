@@ -68,17 +68,17 @@ class DatasetAddMetadata:
     @property
     def has_action(self) -> bool:
         """Returns if file's action is not NONE."""
-        return self.action != DatasetAddAction.NONE
+        pass
 
     @property
     def metadata_only(self) -> bool:
         """Returns if file should be added to a remote storage."""
-        return self.action == DatasetAddAction.METADATA_ONLY
+        pass
 
     @property
     def from_cloud_storage(self) -> bool:
         """Returns if file is from a cloud storage."""
-        return self.action == DatasetAddAction.REMOTE_STORAGE
+        pass
 
     def get_absolute_commit_path(self, project_path: Path) -> str:
         """Return path of the file in the repository."""
@@ -159,12 +159,12 @@ class ProviderDataset(Dataset):
     @property
     def tag(self) -> Optional["DatasetTag"]:
         """Return dataset's tag."""
-        return self._tag
+        pass
 
     @tag.setter
     def tag(self, value):
         """Set dataset's tag."""
-        self._tag = value
+        pass
 
 
 class ProviderDatasetFile:

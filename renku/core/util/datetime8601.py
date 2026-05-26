@@ -29,12 +29,7 @@ match_iso8601 = re.compile(regex).match
 
 def validate_iso8601(str_val):
     """Check if datetime string is in ISO8601 format."""
-    try:
-        if match_iso8601(str_val) is not None:
-            return True
-    except re.error:
-        pass
-    return False
+    pass
 
 
 def parse_date(value):

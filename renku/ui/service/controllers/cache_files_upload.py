@@ -54,15 +54,12 @@ class UploadFilesCtrl(ServiceCtrl, RenkuOperationMixin):
     @property
     def context(self):
         """Controller operation context."""
-        return self.response_builder
+        pass
 
     @property
     def user_cache_dir(self) -> Path:
         """The cache directory for a user."""
-        directory = CACHE_UPLOADS_PATH / self.user.user_id
-        directory.mkdir(exist_ok=True)
-
-        return directory
+        pass
 
     def process_upload(self):
         """Process an upload."""

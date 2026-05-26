@@ -43,38 +43,7 @@ class JsonLDSchema(CalamusJsonLDSchema):
         self._commit = commit
         super().__init__(*args, **kwargs)
 
-    def _deserialize(self, *args, **kwargs):
-        data = super()._deserialize(*args, **kwargs)
-        const_args = inspect.signature(self.opts.model)
-        parameters = const_args.parameters.values()
 
-        if any(p.name == "commit" for p in parameters):
-            if self._commit:
-                self._add_field_to_data(data, "commit", self._commit)
-            elif (
-                project_context.has_context()
-                and "_label" in data
-                and data["_label"]
-                and "@UNCOMMITTED" not in data["_label"]
-                and "@" in data["_label"]
-            ):
-                try:
-                    self._add_field_to_data(
-                        data,
-                        "commit",
-                        project_context.repository.get_commit(data["_label"].rsplit("@", maxsplit=1)[-1]),
-                    )
-                except errors.GitCommitNotFoundError:
-                    # NOTE: This means the commit does not exist in the local repository. Could be an external file?
-                    pass
-
-        return data
-
-    def _add_field_to_data(self, data, name, value):
-        if value:
-            if name in data:
-                raise ValueError(f"Field {name} is already in data {data}")
-            data[name] = value
 
 
 class Uri(fields._JsonLDField, marshmallow.fields.String, marshmallow.fields.Dict):
@@ -84,26 +53,7 @@ class Uri(fields._JsonLDField, marshmallow.fields.String, marshmallow.fields.Dic
         """Create an instance."""
         super().__init__(*args, **kwargs)
 
-    def _serialize(self, value, attr, obj, **kwargs):
-        if isinstance(value, str):
-            value = super(fields._JsonLDField, self)._serialize(value, attr, obj, **kwargs)
-            if self.parent.opts.add_value_types:
-                value = {"@value": value, "@type": "http://www.w3.org/2001/XMLSchema#string"}
-        elif isinstance(value, dict):
-            value = super(marshmallow.fields.String, self)._serialize(value, attr, obj, **kwargs)
 
-        return value
-
-    def _deserialize(self, value, attr, data, **kwargs):
-        value = normalize_value(value)
-        if not value:
-            return None
-        elif isinstance(value, str):
-            return value
-        elif isinstance(value, dict):
-            return super(marshmallow.fields.String, self)._deserialize(value, attr, data, **kwargs)
-        else:
-            raise ValueError(f"Invalid type for field {self.name}: {type(value)}")
 
 
 class StringList(fields.String):
@@ -114,14 +64,6 @@ class StringList(fields.String):
         super().__init__(*args, **kwargs)
         self.return_max_value = return_max_value
 
-    def _deserialize(self, value, attr, data, **kwargs):
-        value = normalize_value(value)
-
-        if isinstance(value, (list, tuple, set)):
-            value = sorted(value, reverse=self.return_max_value)
-            value = value[0] if len(value) > 0 else None
-
-        return super()._deserialize(value, attr, data, **kwargs)
 
 
 class DateTimeList(fields.DateTime):
@@ -131,14 +73,6 @@ class DateTimeList(fields.DateTime):
         """Create an instance."""
         super().__init__(*args, **kwargs)
 
-    def _deserialize(self, value, attr, data, **kwargs):
-        value = normalize_value(value)
-
-        if isinstance(value, (list, tuple, set)):
-            value = sorted(value)
-            value = value[0] if len(value) > 0 else None
-
-        return super()._deserialize(value, attr, data, **kwargs)
 
 
 class Nested(fields.Nested):

@@ -39,51 +39,12 @@ def _save_and_push(
     Returns:
         Tuple[List[str], str]: Tuple of paths that were committed and branch that was pushed.
     """
-    from renku.core.util.git import commit_changes, get_dirty_paths, get_remote, push_changes
-
-    repository = project_context.repository
-
-    setup_credential_helper()
-
-    if not paths:
-        paths = list(get_dirty_paths(repository))
-    else:
-        staged_changes = repository.staged_changes
-        if staged_changes:
-            staged_paths = {c.a_path for c in staged_changes}
-            not_passed = staged_paths - set(paths)
-
-            if not_passed:
-                raise errors.RenkuSaveError(
-                    "These files are in the git staging area, but weren't passed to renku save. Unstage them or pass"
-                    + " them explicitly: \n"
-                    + "\n".join(not_passed)
-                )
-
-    # NOTE: Check if a remote is setup for the repository
-    if not remote:
-        default_remote = get_remote(repository)
-        if not default_remote:
-            raise errors.GitError("No remote has been set up for the current branch")
-
-    if paths:
-        track_paths_in_storage(*paths)
-        paths = commit_changes(*paths, repository=repository, message=message)
-
-    branch = push_changes(repository=repository, remote=remote)
-
-    return paths, branch
+    pass
 
 
 def setup_credential_helper():
     """Setup git credential helper to ``cache`` if not set already."""
-    repository = project_context.repository
-
-    credential_helper = repository.get_configuration().get_value("credential", "helper", "")
-
-    if not credential_helper:
-        with repository.get_configuration(writable=True) as w:
-            w.set_value("credential", "helper", "cache")
+    pass
 
 
 def save_and_push_command():

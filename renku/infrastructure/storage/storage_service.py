@@ -54,17 +54,7 @@ class StorageService(IStorageService):
         project ids, but the CLI knows nothing about those.
         This could should be removed once we move to proper renku projects.
         """
-        namespace, name = Project.get_namespace_and_name(
-            remote=project_context.remote, name=project_context.project.name, repository=project_context.repository
-        )
-
-        if namespace is None or name is None:
-            raise errors.ParameterError("Couldn't get namespace or name for current project")
-        if namespace.startswith("repos/"):
-            namespace = namespace[6:]
-        gitlab_url = f"https://{project_context.remote.host}/repos/"
-
-        return self._gl.get_project_id(gitlab_url, namespace, name)
+        pass
 
     def _auth_headers(self) -> Dict[str, Any]:
         """Send a request with authentication headers."""
@@ -111,14 +101,7 @@ class StorageService(IStorageService):
 
     def list(self, project_id: str) -> List[CloudStorageWithSensitiveFields]:
         """List storage configured for the current project."""
-        response = self._send_request("/storage", parameters={"project_id": project_id}, auth=True)
-        results = []
-        for res in response:
-            results.append(
-                CloudStorageWithSensitiveFields(CloudStorage.from_dict(res["storage"]), res["sensitive_fields"])
-            )
-
-        return results
+        pass
 
     def create(self, storage: CloudStorage) -> CloudStorageWithSensitiveFields:
         """Create a new cloud storage."""
@@ -135,10 +118,7 @@ class StorageService(IStorageService):
 
     def edit(self, storage_id: str, new_storage: CloudStorage) -> CloudStorageWithSensitiveFields:
         """Edit a cloud storage."""
-        response = self._send_request(f"/storage/{storage_id}", body=asdict(new_storage), method="PUT", auth=True)
-        return CloudStorageWithSensitiveFields(
-            CloudStorage.from_dict(response["storage"]), response["sensitive_fields"]
-        )
+        pass
 
     def delete(self, storage_id: str) -> None:
         """Delete a cloud storage."""

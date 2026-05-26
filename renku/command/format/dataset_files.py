@@ -32,20 +32,7 @@ def tabular(records, *, columns=None):
     Returns:
         String of records in tabular representation.
     """
-    from renku.command.format.tabulate import tabulate
-
-    if not columns:
-        columns = "added,creators,dataset,full_path"
-
-    for record in records:
-        record.creators = record.dataset.creators
-
-    return tabulate(
-        collection=records,
-        columns=columns,
-        columns_mapping=DATASET_FILES_COLUMNS,
-        columns_alignments=DATASET_FILES_COLUMNS_ALIGNMENTS,
-    )
+    pass
 
 
 def get_lfs_tracking_and_file_sizes(records, has_tag: bool):
@@ -143,11 +130,7 @@ def jsonld(records, **_):
     Args:
         records: Filtered collection.
     """
-    from renku.command.format.json import dumps
-    from renku.command.schema.dataset import DatasetFileSchema
-
-    data = [DatasetFileSchema(flattened=True).dump(record) for record in records]
-    return dumps(data, indent=2)
+    pass
 
 
 def json(records, **_):

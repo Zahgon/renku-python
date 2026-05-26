@@ -65,10 +65,7 @@ class ManifestTemplatesRequest_v2_2(RepositoryCloneRequest):
     @pre_load()
     def set_git_url(self, data, **kwargs):
         """Set git_url field."""
-        if data.get("url"):
-            data["git_url"] = data.get("url")
-        data["template_git_url"] = data["git_url"]
-        return data
+        pass
 
 
 class ProjectTemplateRequest_v2_2(ProjectCloneContext, ManifestTemplatesRequest_v2_2):
@@ -97,24 +94,4 @@ class ProjectTemplateRequest_v2_2(ProjectCloneContext, ManifestTemplatesRequest_
     @post_load()
     def add_required_fields(self, data, **kwargs):
         """Add necessary fields."""
-        data["template_git_url"] = data.get("git_url")
-        project_name_stripped = normalize_to_ascii(data["project_name"])
-        project_name_stripped = normalize_git_url(project_name_stripped)
-        if len(project_name_stripped) == 0:
-            raise ValidationError("Project name contains only unsupported characters")
-        new_project_url = f"{data['project_repository']}/{data['project_namespace']}/{project_name_stripped}"
-        try:
-            _ = GitURL.parse(new_project_url)
-        except InvalidURL as e:
-            raise ValidationError("`git_url` contains unsupported characters") from e
-
-        project_slug = f"{data['project_namespace']}/{project_name_stripped}"
-        data["new_project_url"] = new_project_url
-        data["project_name_stripped"] = project_name_stripped
-        data["project_slug"] = project_slug
-
-        new_project_url_parsed = urlparse(new_project_url)
-        url = "oauth2:{}@{}".format(data["token"], new_project_url_parsed.netloc)
-        data["new_project_url_with_auth"] = new_project_url_parsed._replace(netloc=url).geturl()
-
-        return data
+        pass

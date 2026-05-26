@@ -105,13 +105,7 @@ class ActivityGateway(IActivityGateway):
 
     def get_upstream_activities(self, activity: Activity, max_depth=None) -> Set[Activity]:
         """Get upstream activities that this activity depends on them."""
-        database = project_context.database
-
-        activity_catalog = database["activity-catalog"]
-        tok = activity_catalog.tokenizeQuery
-        upstream = set(activity_catalog.findValues("upstream", tok(downstream=activity), maxDepth=max_depth))
-
-        return upstream
+        pass
 
     def get_downstream_activity_chains(self, activity: Activity) -> List[Tuple[Activity, ...]]:
         """Get a list of tuples of all downstream paths of this activity."""

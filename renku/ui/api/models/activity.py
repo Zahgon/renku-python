@@ -130,7 +130,7 @@ class Activity:
         Returns:
             A list of all activities in the supplied project.
         """
-        return get_activities()
+        pass
 
     @staticmethod
     def filter(
@@ -155,32 +155,7 @@ class Activity:
         Returns:
             A list of all activities that match the criteria.
         """
-        activity_gateway: Optional["ActivityGateway"] = get_activity_gateway()
-        if activity_gateway is None:
-            return []
-
-        activities = set(activity_gateway.get_all_activities())
-
-        if inputs is not None:
-            filtered = Activity._filter_by_path(
-                "get_all_usage_paths", "get_activities_by_usage", path=inputs, activity_gateway=activity_gateway
-            )
-            activities &= filtered
-
-        if outputs is not None:
-            filtered = Activity._filter_by_path(
-                "get_all_generation_paths",
-                "get_activities_by_generation",
-                path=outputs,
-                activity_gateway=activity_gateway,
-            )
-            activities &= filtered
-
-        if parameters is not None or values is not None:
-            filtered = Activity._filter_by_parameter(parameters, values, activity_gateway=activity_gateway)
-            activities &= filtered
-
-        return [Activity.from_activity(a) for a in activities]
+        pass
 
     @staticmethod
     def filter_by_input(path: Union[Path, str, Iterable[Union[Path, str]], Callable[[str], bool]]) -> List["Activity"]:
@@ -193,9 +168,7 @@ class Activity:
         Returns:
             A list of all activities that match the criteria.
         """
-        activities = Activity._filter_by_path("get_all_usage_paths", "get_activities_by_usage", path=path)
-
-        return [Activity.from_activity(a) for a in activities]
+        pass
 
     @staticmethod
     def filter_by_output(path: Union[Path, str, Iterable[Union[Path, str]], Callable[[str], bool]]) -> List["Activity"]:
@@ -208,33 +181,8 @@ class Activity:
         Returns:
             A list of all activities that match the criteria.
         """
-        activities = Activity._filter_by_path("get_all_generation_paths", "get_activities_by_generation", path=path)
+        pass
 
-        return [Activity.from_activity(a) for a in activities]
-
-    @staticmethod
-    def _filter_by_path(
-        get_all_method: str, get_by_method: str, path, activity_gateway: Optional["ActivityGateway"] = None
-    ) -> Set[core_activity.Activity]:
-        if activity_gateway is None:
-            activity_gateway = get_activity_gateway()
-            if activity_gateway is None:
-                return set()
-
-        activity_paths = getattr(activity_gateway, get_all_method)()
-
-        if isinstance(path, (Path, str)):
-            filtered = [a for a in activity_paths if matches(path=a, pattern=str(path))]
-        elif isinstance(path, Iterable):
-            filtered = [a for a in activity_paths if any(p for p in path if matches(path=a, pattern=str(p)))]
-        elif isinstance(path, Callable):  # type: ignore
-            filtered = [a for a in activity_paths if path(a)]
-        else:
-            raise errors.ParameterError(f"Invalid input/output type: {type(path)}")
-
-        get_activities_by_method = getattr(activity_gateway, get_by_method)
-        activities_list = [get_activities_by_method(u) for u in filtered]
-        return {a for activities in activities_list for a in activities}
 
     @staticmethod
     def filter_by_parameter(
@@ -252,56 +200,8 @@ class Activity:
         Returns:
             A list of all activities that match the criteria.
         """
-        filtered_activities = Activity._filter_by_parameter(name=name, value=value)
+        pass
 
-        return [Activity.from_activity(a) for a in filtered_activities]
-
-    @staticmethod
-    def _filter_by_parameter(
-        name: Optional[Union[str, Iterable[str], Callable[[str], bool]]] = None,
-        value: Optional[Union[Any, Iterable[Any], Callable[[Any], bool]]] = None,
-        activity_gateway: Optional["ActivityGateway"] = None,
-    ) -> Set[core_activity.Activity]:
-        if activity_gateway is None:
-            activity_gateway = get_activity_gateway()
-            if activity_gateway is None:
-                return set()
-
-        def name_matches(parameter, plan) -> bool:
-            if name is None:
-                return True
-
-            parameter_name = plan.get_field_by_id(parameter.parameter_id).name
-
-            if isinstance(name, str):
-                return name == parameter_name
-            elif isinstance(name, Iterable):
-                return parameter_name in name
-            elif isinstance(name, Callable):  # type: ignore
-                return name(parameter_name)
-
-            raise errors.ParameterError(f"Invalid name type: {type(name)}")
-
-        def value_matches(parameter) -> bool:
-            if value is None:
-                return True
-            elif isinstance(value, Iterable):
-                return parameter.value in value
-            elif isinstance(value, Callable):  # type: ignore
-                return value(parameter.value)
-            else:
-                return value == parameter.value
-
-        activities = activity_gateway.get_all_activities()
-        filtered_activities = set()
-
-        for activity in activities:
-            for parameter in activity.parameters:
-                if name_matches(parameter, plan=activity.association.plan) and value_matches(parameter):
-                    filtered_activities.add(activity)
-                    break
-
-        return filtered_activities
 
     def __repr__(self):
         return f"<Activity '{self._activity.association.plan.name}' @ {self.ended_at.isoformat()[:-6]}>"
@@ -309,20 +209,12 @@ class Activity:
     @property
     def preceding_activities(self) -> List["Activity"]:
         """Return a list of upstream activities."""
-        activity_gateway: Optional["ActivityGateway"] = get_activity_gateway()
-        if activity_gateway is None:
-            return []
-
-        return [Activity.from_activity(a) for a in activity_gateway.get_upstream_activities(self._activity)]
+        pass
 
     @property
     def following_activities(self) -> List["Activity"]:
         """Return a list of downstream activities."""
-        activity_gateway: Optional["ActivityGateway"] = get_activity_gateway()
-        if activity_gateway is None:
-            return []
-
-        return [Activity.from_activity(a) for a in activity_gateway.get_downstream_activities(self._activity)]
+        pass
 
     @property
     def values(self) -> List["FieldValue"]:

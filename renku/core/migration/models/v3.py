@@ -62,9 +62,7 @@ class Person(Base):
     @property
     def full_identity(self):
         """Return name, email, and affiliation."""
-        email = f" <{self.email}>" if self.email else ""
-        affiliation = f" [{self.affiliation}]" if self.affiliation else ""
-        return f"{self.name}{email}{affiliation}"
+        pass
 
     def fix_id(self):
         """Fixes the id of a Person if it is not set."""
@@ -345,31 +343,7 @@ class DatasetSchemaV3(CreatorMixinSchemaV3, EntitySchemaV3):
     @pre_load
     def fix_files_context(self, data, **kwargs):
         """Fix DatasetFile context for _label and external fields."""
-        from renku.core.migration.utils import migrate_types
-
-        data = migrate_types(data)
-
-        if "@context" not in data:
-            return data
-
-        context = data["@context"]
-        if not isinstance(context, dict) or "files" not in context:
-            return data
-
-        context.setdefault("rdfs", "http://www.w3.org/2000/01/rdf-schema#")
-        context.setdefault("_label", "rdfs:label")
-
-        files = data["@context"]["files"]
-        if not isinstance(files, dict) or "@context" not in files:
-            return data
-
-        context = files["@context"]
-        context.setdefault("rdfs", "http://www.w3.org/2000/01/rdf-schema#")
-        context.setdefault("_label", "rdfs:label")
-        context.setdefault("external", "renku:external")
-        context.setdefault("renku", "https://swissdatasciencecenter.github.io/renku-ontology#")
-
-        return data
+        pass
 
 
 def get_project_datasets():

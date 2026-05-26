@@ -47,7 +47,7 @@ class DatasetsAddFileCtrl(ServiceCtrl, RenkuOpSyncMixin):
     @property
     def context(self):
         """Controller operation context."""
-        return self.ctx
+        pass
 
     def prepare_paths(self):
         """Prepare local paths which can be added in same transaction."""

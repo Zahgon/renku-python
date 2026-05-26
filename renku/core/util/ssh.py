@@ -83,17 +83,12 @@ class SystemSSHConfig:
     @property
     def is_configured(self) -> bool:
         """Check if the system is already configured correctly."""
-        return self.jumphost_file.exists() and self.keyfile.exists() and self.public_keyfile.exists()
+        pass
 
     @property
     def public_key_string(self) -> Optional[str]:
         """Get the public key string, ready for authorized_keys."""
-        try:
-            key = self.public_keyfile.read_text()
-            key = f"\n{key} {project_context.repository.get_user().name}"
-            return key
-        except FileNotFoundError:
-            return None
+        pass
 
     def is_session_configured(self, session_name: str) -> bool:
         """Check if a session is configured for SSH.

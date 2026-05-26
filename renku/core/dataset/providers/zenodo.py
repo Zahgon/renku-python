@@ -139,7 +139,7 @@ class ZenodoImporter(RepositoryImporter):
     @property
     def latest_uri(self):
         """Get URI of latest version."""
-        return get_redirect_url(self._json["links"].get("latest"))
+        pass
 
     def is_latest_version(self):
         """Check if this record is the latest version."""
@@ -181,33 +181,7 @@ class ZenodoImporter(RepositoryImporter):
             @pre_load
             def fix_data(self, data, **_):
                 """Fix data that is received from Zenodo."""
-                # Fix context
-                context = data.get("@context")
-                if context and isinstance(context, str):
-                    if not context.endswith("/"):
-                        context = f"{context}/"
-                    if context == "https://schema.org/":
-                        context = "http://schema.org/"
-                    data["@context"] = {"@base": context, "@vocab": context}
-                # Add type to creators
-                creators = data.get("creator", [])
-                for c in creators:
-                    c["@type"] = [str(t) for t in PersonSchema.opts.rdf_type]
-
-                # Fix license to be a string
-                license = data.get("license")
-                if license and isinstance(license, dict):
-                    data["license"] = license.get("url", "")
-                # fix keywords to be a list
-                keywords = data.get("keywords")
-                if keywords and isinstance(keywords, str):
-                    data["keywords"] = [k.strip() for k in keywords.split(",")]
-
-                # Delete existing isPartOf
-                data.pop("isPartOf", None)
-                data.pop("sameAs", None)
-
-                return data
+                pass
 
         files = self.get_files()
         metadata = self.get_jsonld()
@@ -246,12 +220,12 @@ class ZenodoFileSerializer:
     @property
     def remote_url(self):
         """Get remote URL as ``urllib.ParseResult``."""
-        return urllib.parse.urlparse(self.links["self"])
+        pass
 
     @property
     def type(self):
         """Get file type."""
-        return self.filename.split(".")[-1]
+        pass
 
 
 class ZenodoMetadataSerializer:
@@ -347,7 +321,7 @@ class ZenodoExporter(ExporterApi):
     @property
     def zenodo_url(self):
         """Returns correct Zenodo URL based on environment."""
-        return ZENODO_SANDBOX_URL if "ZENODO_USE_SANDBOX" in os.environ else ZENODO_BASE_URL
+        pass
 
     def set_access_token(self, access_token):
         """Set access token."""
@@ -360,15 +334,11 @@ class ZenodoExporter(ExporterApi):
     @property
     def default_params(self):
         """Create request default parameters."""
-        return {"access_token": self._access_token}
+        pass
 
     def dataset_to_request(self):
         """Prepare dataset metadata for request."""
-        from renku.command.schema.dataset import dump_dataset_as_jsonld
-
-        jsonld = dump_dataset_as_jsonld(self.dataset)
-        jsonld["upload_type"] = "dataset"
-        return jsonld
+        pass
 
     def export(self, **kwargs):
         """Execute entire export process."""
@@ -408,51 +378,32 @@ class ZenodoDeposition:
     @property
     def publish_url(self):
         """Returns publish URL."""
-        url = urllib.parse.urljoin(
-            self.exporter.zenodo_url,
-            posixpath.join(ZENODO_API_PATH, ZENODO_DEPOSIT_PATH, ZENODO_PUBLISH_ACTION_PATH.format(self.id)),
-        )
-
-        return url
+        pass
 
     @property
     def attach_metadata_url(self):
         """Return URL for attaching metadata."""
-        url = urllib.parse.urljoin(
-            self.exporter.zenodo_url,
-            posixpath.join(ZENODO_API_PATH, ZENODO_DEPOSIT_PATH, ZENODO_METADATA_URL.format(self.id)),
-        )
-        return url
+        pass
 
     @property
     def upload_file_url(self):
         """Return URL for uploading file."""
-        url = urllib.parse.urljoin(
-            self.exporter.zenodo_url,
-            posixpath.join(ZENODO_API_PATH, ZENODO_DEPOSIT_PATH, ZENODO_FILES_URL.format(self.id)),
-        )
-        return url
+        pass
 
     @property
     def new_deposit_url(self):
         """Return URL for creating new deposit."""
-        url = urllib.parse.urljoin(
-            self.exporter.zenodo_url,
-            posixpath.join(ZENODO_API_PATH, ZENODO_DEPOSIT_PATH, ZENODO_NEW_DEPOSIT_URL),
-        )
-        return url
+        pass
 
     @property
     def published_at(self):
         """Return published at URL."""
-        url = urllib.parse.urljoin(self.exporter.zenodo_url, posixpath.join(ZENODO_PUBLISH_PATH, str(self.id)))
-        return url
+        pass
 
     @property
     def deposit_at(self):
         """Return deposit at URL."""
-        url = urllib.parse.urljoin(self.exporter.zenodo_url, posixpath.join(ZENODO_DEPOSIT_PATH, str(self.id)))
-        return url
+        pass
 
     def new_deposition(self):
         """Create new deposition on Zenodo."""

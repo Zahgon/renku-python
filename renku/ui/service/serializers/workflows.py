@@ -46,23 +46,7 @@ class AbstractPlanResponse(Schema):
     @pre_dump(pass_many=True)
     def fix_ids(self, objs, many, **kwargs):
         """Renku up to 2.4.1 had a bug that created wrong ids for workflow file entities, this fixes those on export."""
-
-        def _replace_id(obj):
-            if isinstance(obj, Persistent):
-                obj.unfreeze()
-
-            obj.id = obj.id.replace("//plans/", "/")
-
-            if isinstance(obj, Persistent):
-                obj.freeze()
-
-        if many:
-            for obj in objs:
-                _replace_id(obj)
-            return objs
-
-        _replace_id(objs)
-        return objs
+        pass
 
 
 class WorflowPlanEntryResponse(AbstractPlanResponse):
@@ -207,7 +191,7 @@ class PlanSuperSchema(OneOfSchema):
 
     def get_obj_type(self, obj):
         """Get type from object."""
-        return str(obj.type)
+        pass
 
 
 class WorkflowPlansShowResponseRPC(JsonRPCResponse):

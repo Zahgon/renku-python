@@ -119,7 +119,7 @@ class DOIImporter(ImporterApi):
     @property
     def latest_uri(self) -> str:
         """Get URI of the latest version."""
-        return self.uri
+        pass
 
     def fetch_provider_dataset(self):
         """Deserialize this record to a ``ProviderDataset``."""

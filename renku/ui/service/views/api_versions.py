@@ -40,19 +40,7 @@ class VersionedBlueprint(Blueprint):
         **options: Any,
     ) -> None:
         """Overwrite Blueprint add_url_rule to support versioning."""
-        if versions is None:
-            return
-
-        for version in versions:
-            if version.is_base_version:
-                super().add_url_rule(
-                    rule, endpoint, view_func, provide_automatic_options=provide_automatic_options, **options
-                )
-
-            version_rule = f"/{version.name}{rule}"
-            super().add_url_rule(
-                version_rule, endpoint, view_func, provide_automatic_options=provide_automatic_options, **options
-            )
+        pass
 
 
 V1_0 = ApiVersion("1.0")

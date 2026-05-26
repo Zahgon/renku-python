@@ -36,5 +36,4 @@ class ParameterValue:
 
     def apply_value_to_parameter(self, plan: Plan) -> None:
         """Apply the current value as actual_value on the plan's parameter."""
-        parameter = plan.get_field_by_id(self.parameter_id)
-        parameter.actual_value = self.value
+        pass

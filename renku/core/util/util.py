@@ -72,17 +72,6 @@ def parallel_execute(
 
     listeners = communication.get_listeners()
 
-    def subscribe_communication_listeners(delay: float, path: Path, function, *data, **kwargs):
-        try:
-            for communicator in listeners:
-                communication.subscribe(communicator)
-            if not project_context.has_context(path):
-                project_context.push_path(path)
-            with wait_for(delay):
-                return function(*data, **kwargs)
-        finally:
-            for communicator in listeners:
-                communication.unsubscribe(communicator)
 
     # NOTE: Disable parallelization during tests for easier debugging
     if is_test_session_running():

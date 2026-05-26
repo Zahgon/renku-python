@@ -416,18 +416,17 @@ class RenkuImporter(ImporterApi):
     @property
     def project_url(self):
         """URL of the Renku project in Gitlab."""
-        return self._project_url
+        pass
 
     @property
     def repository(self):
         """The cloned repository that contains the dataset."""
-        return self._remote_repository
+        pass
 
     @staticmethod
     def _extract_dataset_id(uri):
         """Extract dataset id from uri."""
-        u = urllib.parse.urlparse(uri)
-        return Path(u.path).name
+        pass
 
     @property
     def version(self):
@@ -437,14 +436,12 @@ class RenkuImporter(ImporterApi):
     @property
     def latest_uri(self):
         """Get URI of the latest version."""
-        return self._latest_version_uri
+        pass
 
     @property
     def datadir_exists(self):
         """Whether the dataset data directory exists (might be missing in git if empty)."""
-        if self._remote_path is None:
-            raise errors.DatasetImportError("Dataset not fetched.")
-        return (self._remote_path / self.provider_dataset.get_datadir()).exists()
+        pass
 
     def _fetch_dataset(self):
         from renku.core.dataset.providers.models import ProviderDataset, ProviderDatasetFile

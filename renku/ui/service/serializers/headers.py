@@ -27,11 +27,7 @@ JWT_TOKEN_SECRET = os.getenv("RENKU_JWT_TOKEN_SECRET", "bW9menZ3cnh6cWpkcHVuZ3F5
 
 def decode_b64(value):
     """Decode base64 values or return raw value."""
-    try:
-        decoded = base64.b64decode(value, validate=True)
-        return decoded.decode("utf-8")
-    except binascii.Error:
-        return value
+    pass
 
 
 def encode_b64(value):
@@ -70,8 +66,7 @@ class UserIdentityToken(Schema):
     @post_load
     def set_user_id(self, data, **kwargs):
         """Sets users id."""
-        data["user_id"] = encode_b64(secure_filename(data["sub"]))
-        return data
+        pass
 
 
 class RenkuHeaders:
@@ -99,20 +94,7 @@ class RenkuHeaders:
     @staticmethod
     def reset_old_headers(data):
         """Process old version of old headers."""
-        # TODO: This should be removed once support for them is phased out.
-        if "renku-user-id" in data:
-            data.pop("renku-user-id")
-
-        if "renku-user-fullname" in data and "renku-user-email" in data:
-            renku_user = {
-                "aud": ["renku"],
-                "name": decode_b64(data.pop("renku-user-fullname")),
-                "email": decode_b64(data.pop("renku-user-email")),
-            }
-            renku_user["sub"] = renku_user["email"]
-            data["renku-user"] = jwt.encode(renku_user, JWT_TOKEN_SECRET, algorithm="HS256")
-
-        return data
+        pass
 
 
 class IdentityHeaders(Schema):
@@ -121,15 +103,7 @@ class IdentityHeaders(Schema):
     @pre_load
     def set_fields(self, data, **kwargs):
         """Set fields for serialization."""
-        # NOTE: We don't process headers which are not meant for determining identity.
-        # TODO: Remove old headers support once support for them is phased out.
-        old_keys = ["renku-user-id", "renku-user-fullname", "renku-user-email"]
-        expected_keys = old_keys + [field.data_key for field in self.fields.values()]
-
-        data = {key.lower(): value for key, value in data.items() if key.lower() in expected_keys}
-        data = RenkuHeaders.reset_old_headers(data)
-
-        return data
+        pass
 
     @post_load
     def set_user(self, data, **kwargs):

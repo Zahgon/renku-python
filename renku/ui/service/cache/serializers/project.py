@@ -54,5 +54,4 @@ class ProjectSchema(CreationSchema, AccessSchema, MandatoryUserSchema):
     @validates_schema
     def ensure_only_commit_sha_or_branch(self, data, **kwargs):
         """Checks that only a commit SHA or branch is set and not both."""
-        if data.get("commit_sha") and data.get("branch"):
-            raise ValidationError("You cannot specify a commit SHA and a branch, only one or the other")
+        pass

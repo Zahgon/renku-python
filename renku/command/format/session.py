@@ -23,13 +23,7 @@ from renku.domain_model.session import Session
 
 def tabular(sessions: List[Session], *, columns: Optional[str] = None):
     """Format sessions with a tabular output."""
-    if not columns:
-        columns = "id,start_time,status,provider,url"
-
-        if any(s.ssh_enabled for s in sessions):
-            columns += ",ssh"
-
-    return tabulate(collection=sessions, columns=columns, columns_mapping=SESSION_COLUMNS)
+    pass
 
 
 def log(sessions: List[Session], *, columns: Optional[str] = None):

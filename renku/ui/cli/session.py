@@ -393,9 +393,7 @@ def session_open_provider_options(*_, **__):
 @session_open_provider_options()
 def open(session_name, provider, **kwargs):
     """Open an interactive session."""
-    from renku.command.session import session_open_command
-
-    session_open_command().build().execute(session_name=session_name, provider=provider, **kwargs)
+    pass
 
 
 @session.command("ssh-setup")
@@ -457,12 +455,4 @@ def pause(session_name, provider):
 )
 def resume(session_name, provider):
     """Resume a paused session."""
-    from renku.command.session import session_resume_command
-
-    communicator = ClickCallback()
-    session_resume_command().with_communicator(communicator).build().execute(
-        session_name=session_name, provider=provider
-    )
-
-    session_message = f"session '{session_name}'" if session_name else "session"
-    click.echo(f"Interactive {session_message} has been resumed.")
+    pass

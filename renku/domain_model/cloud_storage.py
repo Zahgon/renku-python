@@ -36,12 +36,12 @@ class CloudStorage:
     @property
     def storage_type(self) -> str:
         """The type of storage e.g. S3."""
-        return self._storage_type or self.configuration["type"]
+        pass
 
     @property
     def private(self) -> bool:
         """Whether the storage needs credentials or not."""
-        return any(v == "<sensitive>" for _, v in self.configuration.items())
+        pass
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "CloudStorage":

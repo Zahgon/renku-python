@@ -165,19 +165,7 @@ def read_project_version() -> str:
 
 def read_latest_agent() -> Optional[str]:
     """Read project version from metadata file."""
-    import pyld
-
-    try:
-        return project_context.latest_agent
-    except (NotImplementedError, ValueError):
-        metadata_path = project_context.metadata_path / OLD_METADATA_PATH
-        if not os.path.exists(metadata_path):
-            raise
-
-        yaml_data = read_yaml(metadata_path)
-        jsonld = pyld.jsonld.expand(yaml_data)[0]
-        jsonld = normalize(jsonld)
-        return cast(str, _get_jsonld_property(jsonld, "http://schema.org/agent", "pre-0.11.0"))
+    pass
 
 
 def read_project_version_from_yaml(yaml_data) -> str:

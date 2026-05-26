@@ -101,17 +101,17 @@ class AzureProvider(ProviderApi, StorageProviderInterface, AddProviderInterface)
     @property
     def account(self) -> str:
         """Azure account name."""
-        return self._account
+        pass
 
     @property
     def endpoint(self) -> str:
         """Return Azure container endpoint."""
-        return self._endpoint
+        pass
 
     @property
     def container(self) -> str:
         """Return Azure container name."""
-        return self._container
+        pass
 
     def on_create(self, dataset: "Dataset") -> None:
         """Hook to perform provider-specific actions on a newly-created dataset."""

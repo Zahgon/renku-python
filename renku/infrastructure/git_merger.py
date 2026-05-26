@@ -203,51 +203,7 @@ class GitMerger:
 
     def merge_indices(self, local: Index, remote: Index) -> Index:
         """Merge two Indices."""
-        local_key_ids = {k: getattr(v, "_p_oid", None) for k, v in local.items()}
-        remote_key_ids = {k: getattr(v, "_p_oid", None) for k, v in remote.items()}
-
-        common_modified_keys = [k for k, i in local_key_ids.items() if remote_key_ids.get(k, i) != i]
-        new_remote_keys = [k for k in remote_key_ids.keys() if k not in local_key_ids]
-
-        for new_remote in new_remote_keys:
-            # NOTE: New entries in remote, we can just copy them over
-            local.add(remote.get(new_remote))
-
-        for common_key in common_modified_keys:
-            # NOTE: Merge conflicts!
-            local_object = local.get(common_key)
-            remote_object = remote.get(common_key)
-
-            comparison = self._compare_objects(local_object, remote_object)
-
-            if comparison is not None:
-                local[common_key] = comparison
-                continue
-
-            local_object._p_activate()
-            remote_object._p_activate()
-            diff = DeepDiff(local_object, remote_object, exclude_types=[Database])
-            pretty_diff = diff.pretty().replace("Value of root.", "local.")
-            pretty_diff = "\n".join(f"\t{line}" for line in pretty_diff.splitlines())
-            entry_type = str(type(local.get(common_key))).split(".")[-1][:-2]
-
-            action = communication.prompt(
-                "Merge conflict detected:\n"
-                f"{common_key} ({entry_type}) modified in local and remote branch.\n"
-                f"Changes between local and remote:\n{pretty_diff}\n"
-                "Which do you want to keep?\n[l]ocal, [r]emote, [a]bort:",
-                default="a",
-            )
-
-            if action == "r":
-                local.pop(common_key)
-                local.add(remote_object)
-            elif action == "a":
-                raise errors.MetadataMergeError("Merge aborted")
-            elif action != "l":
-                raise errors.MetadataMergeError(f"Invalid merge option selected: {action}")
-
-        return local
+        pass
 
     def merge_catalogs(self, local: Catalog, remote: Catalog) -> Catalog:
         """Merge two Catalogs."""

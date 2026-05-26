@@ -38,9 +38,7 @@ def tabular(data, columns) -> str:
     Returns:
         str: data in tabular form.
     """
-    from renku.command.format.tabulate import tabulate
-
-    return tabulate(data, columns, columns_mapping=LOG_COLUMNS, reverse=True)
+    pass
 
 
 def json(data, columns) -> str:

@@ -24,9 +24,7 @@ from renku.domain_model.cloud_storage import CloudStorage
 
 def tabular(cloud_storages: List[CloudStorage], *, columns: Optional[str] = None):
     """Format cloud_storages with a tabular output."""
-    if not columns:
-        columns = "id,name,private,type"
-    return tabulate(collection=cloud_storages, columns=columns, columns_mapping=CLOUD_STORAGE_COLUMNS)
+    pass
 
 
 def log(cloud_storages: List[CloudStorage], *, columns: Optional[str] = None):

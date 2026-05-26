@@ -64,7 +64,7 @@ def list_uploaded_files_view(user_data, cache):
       tags:
         - cache
     """
-    return ListUploadedFilesCtrl(cache, user_data).to_response()
+    pass
 
 
 @cache_blueprint.route("/cache.files_upload", methods=["POST"], provide_automatic_options=False, versions=ALL_VERSIONS)
@@ -99,7 +99,7 @@ def upload_file_view(user_data, cache):
       tags:
         - cache
     """
-    return UploadFilesCtrl(cache, user_data, request).to_response()
+    pass
 
 
 @cache_blueprint.route(
@@ -128,7 +128,7 @@ def delete_file_chunks_view(user_data, cache):
       tags:
         - cache
     """
-    return DeleteFileChunksCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @cache_blueprint.route("/cache.migrate", methods=["POST"], provide_automatic_options=False, versions=VERSIONS_FROM_V1_1)
@@ -157,7 +157,7 @@ def migrate_project_view(user_data, cache):
       tags:
         - cache
     """
-    return MigrateProjectCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass
 
 
 @cache_blueprint.route(
@@ -186,7 +186,7 @@ def migration_check_project_view(user_data, cache):
       tags:
         - cache
     """
-    return MigrationsCheckCtrl(cache, user_data, dict(request.args), GitlabAPIProvider).to_response()
+    pass
 
 
 @cache_blueprint.route("/cache.cleanup", methods=["GET"], provide_automatic_options=False, versions=VERSIONS_FROM_V2_1)
@@ -210,9 +210,7 @@ def cache_cleanup(user_data, cache):
       tags:
         - cache
     """
-    LocalRepositoryCache().evict_expired()
-    cache_files_cleanup()
-    return jsonify({"result": "ok"})
+    pass
 
 
 cache_blueprint = add_v1_specific_cache_endpoints(cache_blueprint)

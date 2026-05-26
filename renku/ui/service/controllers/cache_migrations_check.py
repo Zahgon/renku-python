@@ -48,7 +48,7 @@ class MigrationsCheckCtrl(ServiceCtrl, RenkuOperationMixin):
     @property
     def context(self):
         """Controller operation context."""
-        return self.ctx
+        pass
 
     def _fast_op_without_cache(self):
         """Execute renku_op with only necessary files, without cloning the whole repo."""

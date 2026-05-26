@@ -33,7 +33,7 @@ class FileSchema(FileDetailsSchema, MandatoryUserSchema):
     @post_load
     def make_file(self, data, **options):
         """Construct file object."""
-        return File(**data)
+        pass
 
 
 class FileChunkSchema(CreationSchema, MandatoryUserSchema):
@@ -48,4 +48,4 @@ class FileChunkSchema(CreationSchema, MandatoryUserSchema):
     @post_load
     def make_file(self, data, **options):
         """Construct file object."""
-        return FileChunk(**data)
+        pass

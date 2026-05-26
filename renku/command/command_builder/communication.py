@@ -33,11 +33,7 @@ class Communicator(Command):
         self._builder = builder
         self._communicator = communicator
 
-    def _pre_hook(self, builder: Command, context: dict, *args, **kwargs) -> None:
-        communication.subscribe(self._communicator)
 
-    def _post_hook(self, builder: Command, context: dict, result: CommandResult, *args, **kwargs) -> None:
-        communication.unsubscribe(self._communicator)
 
     @check_finalized
     def build(self) -> Command:

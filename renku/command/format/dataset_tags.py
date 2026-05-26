@@ -28,23 +28,7 @@ def tabular(tags):
     Returns:
         String of tags in tabular representation.
     """
-    from renku.core.util.tabulate import tabulate
-
-    return tabulate(
-        tags,
-        headers=OrderedDict(
-            (
-                ("date_created", "created"),
-                ("name", None),
-                ("description", None),
-                ("dataset", None),
-                ("dataset_id.value", "dataset id"),
-            )
-        ),
-        # workaround for tabulate issue 181
-        # https://bitbucket.org/astanin/python-tabulate/issues/181/disable_numparse-fails-on-empty-input
-        disable_numparse=[1, 2, 4] if len(tags) > 0 else False,
-    )
+    pass
 
 
 def jsonld(tags):
@@ -56,11 +40,7 @@ def jsonld(tags):
     Returns:
         String of tags in JSON-LD representation.
     """
-    from renku.command.format.json import dumps
-    from renku.command.schema.dataset import DatasetTagSchema
-
-    data = [DatasetTagSchema().dump(tag) for tag in tags]
-    return dumps(data, indent=2)
+    pass
 
 
 DATASET_TAGS_FORMATS: Dict[str, Callable] = {

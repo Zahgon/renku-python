@@ -54,7 +54,7 @@ def list_plans_view(user_data, cache):
       tags:
         - workflow plans
     """
-    return WorkflowPlansListCtrl(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @workflow_plans_blueprint.route(
@@ -84,7 +84,7 @@ def show_plan_view(user_data, cache):
       tags:
         - workflow plans
     """
-    return WorkflowPlansShowCtrl(cache, user_data, dict(request.args)).to_response()
+    pass
 
 
 @workflow_plans_blueprint.route(
@@ -114,4 +114,4 @@ def export_plan_view(user_data, cache):
       tags:
         - workflow plans
     """
-    return WorkflowPlansExportCtrl(cache, user_data, dict(request.json)).to_response()  # type: ignore
+    pass

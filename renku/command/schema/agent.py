@@ -35,23 +35,7 @@ class PersonSchema(JsonLDSchema):
     @pre_load
     def fix_affiliation(self, data, **kwargs):
         """Fix affiliation to be a string."""
-        affiliations = []
-        affiliation = data.get("http://schema.org/affiliation")
-        if affiliation:
-            if not isinstance(affiliation, list):
-                affiliation = [affiliation]
-            for a in affiliation:
-                if isinstance(a, dict):
-                    name = a.get("http://schema.org/name", "")
-                    if isinstance(name, list):
-                        name = name[0]
-                else:
-                    name = str(a)
-                affiliations.append(name)
-
-            data["http://schema.org/affiliation"] = affiliations
-
-        return data
+        pass
 
     affiliation = StringList(schema.affiliation, load_default=None)
     alternate_name = StringList(schema.alternateName, load_default=None)

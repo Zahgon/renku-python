@@ -61,15 +61,7 @@ class MultiURLFlaskPlugin(FlaskPlugin):
 
     def path_helper(self, path, operations, *, view, app=None, **kwargs):
         """Path helper that allows passing a Flask view function."""
-        rule = self._rule_for_view(view, app=app)
-        operations.update(yaml_utils.load_operations_from_docstring(view.__doc__))
-        if hasattr(view, "view_class") and issubclass(view.view_class, MethodView):
-            for method in view.methods:
-                if method in rule.methods:
-                    method_name = method.lower()
-                    method = getattr(view.view_class, method_name)
-                    operations[method_name] = yaml_utils.load_yaml_from_docstring(method.__doc__)
-        return self.flaskpath2openapi(path)
+        pass
 
 
 spec = APISpec(
@@ -90,11 +82,9 @@ spec.components.security_scheme("gitlab-token", gitlab_token_scheme)
 @apispec_blueprint.route("/spec.json")
 def openapi():
     """Return the OpenAPI spec for this service."""
-    return jsonify(get_apispec(current_app).to_dict())
+    pass
 
 
 def get_apispec(app):
     """Return the apispec."""
-    for rule in current_app.url_map.iter_rules():
-        spec.path(path=rule.rule, view=app.view_functions[rule.endpoint])
-    return spec
+    pass

@@ -78,20 +78,12 @@ RANDOM_ID_LENGTH = 4
 
 def _set_entity_commit(entity, commit):
     """Set the commit of an entity."""
-    if not entity.commit:
-        revision = "UNCOMMITTED"
-        if entity._label:
-            revision = entity._label.rsplit("@", maxsplit=1)[-1]
-        if revision == "UNCOMMITTED":
-            commit = commit
-        elif project_context.has_context():
-            commit = project_context.repository.get_commit(revision)
-        entity.commit = commit
+    pass
 
 
 def _str_or_none(data):
     """Return str representation or None."""
-    return str(data) if data is not None else data
+    pass
 
 
 def generate_project_id(name, creator):
@@ -188,7 +180,7 @@ class Project:
     @property
     def project_id(self):
         """Return the id for the project."""
-        return generate_project_id(name=self.name, creator=self.creator)
+        pass
 
     @classmethod
     def from_yaml(cls, path):
@@ -334,16 +326,12 @@ class Entity(CommitMixin):
     @property
     def parent(self):  # pragma: no cover
         """Return the parent object."""
-        return self._parent() if self._parent is not None else None
+        pass
 
     @property
     def entities(self):
         """Yield itself."""
-        if project_context.has_context() and not self.commit and self._label and "@UNCOMMITTED" not in self._label:
-            repository = project_context.repository
-            self.commit = repository.get_commit(self._label.rsplit("@", maxsplit=1)[-1])
-
-        yield self
+        pass
 
 
 @attr.s(eq=False, order=False)
@@ -364,35 +352,12 @@ class Collection(Entity):
 
     def default_members(self):
         """Generate default members as entities from current path."""
-        if not project_context.has_context():
-            return []
-        dir_path = project_context.path / self.path
-
-        if not dir_path.exists():
-            # likely a directory deleted in a previous commit
-            return []
-
-        assert dir_path.is_dir()
-
-        members = []
-        for path in dir_path.iterdir():
-            if path.name == ".gitkeep":
-                continue  # ignore empty directories in Git repository
-            cls: Type = Collection if path.is_dir() else Entity
-            members.append(cls(commit=self.commit, path=str(path.relative_to(project_context.path)), parent=self))
-        return members
+        pass
 
     @property
     def entities(self):
         """Recursively return all files."""
-        for member in self.members:
-            yield from member.entities
-
-        if project_context.has_context() and not self.commit and self._label and "@UNCOMMITTED" not in self._label:
-            repository = project_context.repository
-            self.commit = repository.get_commit(self._label.rsplit("@", maxsplit=1)[-1])
-
-        yield self
+        pass
 
 
 @attr.s(eq=False, order=False)
@@ -447,9 +412,7 @@ class CommandParameter:
     @property
     def sanitized_id(self):
         """Return ``_id`` sanitized for use in non-jsonld contexts."""
-        if "/steps/" in self._id:
-            return "/".join(self._id.split("/")[-4:])
-        return "/".join(self._id.split("/")[-2:])
+        pass
 
     def default_label(self):
         """Set default label."""
@@ -494,7 +457,7 @@ class CommandArgument(CommandParameter):
 
     def default_name(self):
         """Create a default name."""
-        return _generate_name(base="param", prefix=self.prefix, position=self.position)
+        pass
 
     def __attrs_post_init__(self):
         """Post-init hook."""
@@ -527,7 +490,7 @@ class CommandInput(CommandParameter):
 
     def default_name(self):
         """Create a default name."""
-        return _generate_name(base="input", prefix=self.prefix, position=self.position)
+        pass
 
     def __attrs_post_init__(self):
         """Post-init hook."""
@@ -562,7 +525,7 @@ class CommandOutput(CommandParameter):
 
     def default_name(self):
         """Create a default name."""
-        return _generate_name(base="output", prefix=self.prefix, position=self.position)
+        pass
 
     def __attrs_post_init__(self):
         """Post-init hook."""
@@ -768,7 +731,7 @@ class Generation(EntityProxyMixin):
     @property
     def activity(self):
         """Return the activity object."""
-        return self._activity() if self._activity is not None else None
+        pass
 
     @_id.default
     def default_id(self):
@@ -833,39 +796,32 @@ class Activity(CommitMixin):
     @_message.default
     def default_message(self):
         """Generate a default message."""
-        if self.commit:
-            return self.commit.message
+        pass
 
     @_was_informed_by.default
     def default_was_informed_by(self):
         """List parent actions."""
-        if self.commit:
-            return [self.generate_id(parent) for parent in self.commit.parents]
+        pass
 
     @started_at_time.default
     def default_started_at_time(self):
         """Configure calculated properties."""
-        if self.commit:
-            return self.commit.authored_datetime
+        pass
 
     @ended_at_time.default
     def default_ended_at_time(self):
         """Configure calculated properties."""
-        if self.commit:
-            return self.commit.committed_datetime
+        pass
 
     @agents.default
     def default_agents(self):
         """Set person agent to be the author of the commit."""
-        renku_agent = SoftwareAgent(label=f"renku {__version__}", id=version_url)
-        if self.commit:
-            return [Person.from_commit(self.commit), renku_agent]
-        return [renku_agent]
+        pass
 
     @influenced.default
     def default_influenced(self):
         """Calculate default values."""
-        return list(self._collections.values())
+        pass
 
 
 @attr.s(eq=False, order=False)
@@ -1009,7 +965,7 @@ class WorkflowRun(ProcessRun):
     @property
     def subprocesses(self):
         """Subprocesses of this ``WorkflowRun``."""
-        return {i: p for i, p in enumerate(self._processes)}
+        pass
 
 
 @attr.s
@@ -1072,18 +1028,12 @@ class Url:
 
     def as_jsonld(self):
         """Create JSON-LD."""
-        return OldUrlSchema().dump(self)
+        pass
 
 
 def _convert_creators(value):
     """Convert creators."""
-    if isinstance(value, dict):  # compatibility with previous versions
-        return [Person.from_jsonld(value)]
-
-    if isinstance(value, list):
-        return [Person.from_jsonld(v) for v in value]
-
-    return value
+    pass
 
 
 class Person:
@@ -1153,20 +1103,12 @@ class Person:
     @property
     def short_name(self):
         """Gives full name in short form."""
-        names = self.name.split()
-        if len(names) == 1:
-            return self.name
-
-        last_name = names[-1]
-        initials = [name[0] for name in names]
-        initials.pop()
-
-        return "{}.{}".format(".".join(initials), last_name)
+        pass
 
     @property
     def full_identity(self):
         """Return name, email, and affiliation."""
-        return self.get_full_identity(self.email, self.affiliation, self.name)
+        pass
 
     @staticmethod
     def get_full_identity(email, affiliation, name):
@@ -1248,20 +1190,17 @@ class CreatorMixin:
     @property
     def creators_csv(self):
         """Comma-separated list of creators associated with dataset."""
-        return ", ".join(creator.name for creator in self.creators)
+        pass
 
     @property
     def creators_full_csv(self):
         """Comma-separated list of creators with full identity."""
-        return ", ".join(creator.full_identity for creator in self.creators)
+        pass
 
 
 def _extract_doi(value):
     """Return either a string or the doi part of a URL."""
-    value = str(value)
-    if is_doi(value):
-        return extract_doi(value)
-    return value
+    pass
 
 
 @attr.s(slots=True)
@@ -1306,7 +1245,7 @@ class DatasetTag:
 
     def as_jsonld(self):
         """Create JSON-LD."""
-        return OldDatasetTagSchema().dump(self)
+        pass
 
 
 @attr.s(slots=True)
@@ -1329,14 +1268,12 @@ class Language:
 
 def convert_filename_path(p):
     """Return name of the file."""
-    if p:
-        return Path(p).name
+    pass
 
 
 def convert_based_on(v):
     """Convert based_on to DatasetFile."""
-    if v:
-        return DatasetFile.from_jsonld(v)
+    pass
 
 
 @attr.s(slots=True)
@@ -1381,13 +1318,12 @@ class DatasetFile(Entity):
     @property
     def commit_sha(self):
         """Return commit hash."""
-        return self.commit.hexsha if self.commit else ""
+        pass
 
     @property
     def full_path(self):
         """Return full path in the current reference frame."""
-        path = project_context.path / self.path
-        return Path(os.path.abspath(path))
+        pass
 
     def __attrs_post_init__(self):
         """Set the property "name" after initialization."""
@@ -1433,28 +1369,17 @@ class DatasetFile(Entity):
 
     def as_jsonld(self):
         """Create JSON-LD."""
-        return OldDatasetFileSchema().dump(self)
+        pass
 
 
 def _convert_dataset_files(value):
     """Convert dataset files."""
-    coll = value
-
-    if isinstance(coll, dict):  # compatibility with previous versions
-        if any([key.startswith("@") for key in coll.keys()]):
-            return [DatasetFile.from_jsonld(coll)]
-        else:
-            coll = value.values()
-
-    return [DatasetFile.from_jsonld(v) for v in coll]
+    pass
 
 
 def _convert_dataset_tags(value):
     """Convert dataset tags."""
-    if isinstance(value, dict):  # compatibility with previous versions
-        value = [value]
-
-    return [DatasetTag.from_jsonld(v) for v in value]
+    pass
 
 
 def _convert_language(obj):
@@ -1464,11 +1389,7 @@ def _convert_language(obj):
 
 def _convert_keyword(keywords):
     """Convert keywords collection."""
-    if isinstance(keywords, (list, tuple)):
-        return keywords
-
-    if isinstance(keywords, dict):
-        return keywords.keys()
+    pass
 
 
 @attr.s
@@ -1526,42 +1447,35 @@ class Dataset(Entity, CreatorMixin):
     @property
     def short_id(self):
         """Shorter version of identifier."""
-        if is_doi(self.identifier):
-            return self.identifier
-        return str(self.identifier)[:8]
+        pass
 
     @property
     def creators_csv(self):
         """Comma-separated list of creators associated with dataset."""
-        return ", ".join(creator.name for creator in self.creators)
+        pass
 
     @property
     def keywords_csv(self):
         """Comma-separated list of keywords associated with dataset."""
-        return ", ".join(self.keywords or [])
+        pass
 
     @property
     def tags_csv(self):
         """Comma-separated list of tags associated with dataset."""
-        return ",".join(tag.name for tag in self.tags)
+        pass
 
     @property
     def initial_identifier(self):
         """Return the first identifier of the dataset."""
-        if self.path:
-            return Path(self.path).name
+        pass
 
     def contains_any(self, files):
         """Check if files are already within a dataset."""
-        for file_ in files:
-            if self.find_file(file_["path"]):
-                return True
-        return False
+        pass
 
     def find_files(self, paths):
         """Return all paths that are in files container."""
-        files_paths = {str(project_context.path / f.path) for f in self.files}
-        return {p for p in paths if str(p) in files_paths}
+        pass
 
     def find_file(self, path, return_index=False):
         """Find a file in files container using its relative path."""
@@ -1724,7 +1638,7 @@ class Dataset(Entity, CreatorMixin):
 
     def as_jsonld(self):
         """Create JSON-LD."""
-        return OldDatasetSchema(flattened=True).dump(self)
+        pass
 
 
 class ImageObject:
@@ -1791,10 +1705,7 @@ class ProjectSchema(JsonLDSchema):
     @pre_dump
     def fix_datetimes(self, obj, many=False, **kwargs):
         """Pre dump hook."""
-        if many:
-            return [self.fix_datetimes(o, many=False, **kwargs) for o in obj]
-        obj.created = fix_datetime(obj.created)
-        return obj
+        pass
 
 
 class OldCommitMixinSchema(JsonLDSchema):
@@ -1896,10 +1807,7 @@ class OldDatasetTagSchema(JsonLDSchema):
     @pre_dump
     def fix_datetimes(self, obj, many=False, **kwargs):
         """Pre dump hook."""
-        if many:
-            return [self.fix_datetimes(o, many=False, **kwargs) for o in obj]
-        object.__setattr__(obj, "created", fix_datetime(obj.created))
-        return obj
+        pass
 
 
 class OldLanguageSchema(JsonLDSchema):
@@ -1936,10 +1844,7 @@ class OldDatasetFileSchema(OldEntitySchema):
     @pre_dump
     def fix_datetimes(self, obj, many=False, **kwargs):
         """Pre dump hook."""
-        if many:
-            return [self.fix_datetimes(o, many=False, **kwargs) for o in obj]
-        obj.added = fix_datetime(obj.added)
-        return obj
+        pass
 
 
 class OldImageObjectSchema(JsonLDSchema):
@@ -1997,11 +1902,7 @@ class OldDatasetSchema(OldEntitySchema, OldCreatorMixinSchema):
     @pre_dump
     def fix_datetimes(self, obj, many=False, **kwargs):
         """Pre dump hook."""
-        if many:
-            return [self.fix_datetimes(o, many=False, **kwargs) for o in obj]
-        obj.date_published = fix_datetime(obj.date_published)
-        obj.date_created = fix_datetime(obj.date_created)
-        return obj
+        pass
 
 
 def get_project_datasets():
@@ -2236,18 +2137,7 @@ class ActivitySchema(OldCommitMixinSchema):
         Note: since DateField uses `strftime` as format, which only supports timezone info without a colon
         e.g. `+0100` instead of `+01:00`, we have to deal with milliseconds manually instead of using a format string.
         """
-
-        def _replace_times(obj):
-            obj.started_at_time = obj.started_at_time.replace(microsecond=0)
-            obj.ended_at_time = obj.ended_at_time.replace(microsecond=0)
-
-        if many:
-            for obj in objs:
-                _replace_times(obj)
-            return objs
-
-        _replace_times(objs)
-        return objs
+        pass
 
 
 class ProcessRunSchema(ActivitySchema):

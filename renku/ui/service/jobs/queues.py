@@ -63,7 +63,7 @@ class WorkerQueues:
     @staticmethod
     def describe():
         """List possible queues."""
-        return QUEUES
+        pass
 
     @staticmethod
     def get(name):

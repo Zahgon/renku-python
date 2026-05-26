@@ -81,12 +81,7 @@ class FileManagementCache(BaseCache):
     @staticmethod
     def invalidate_file(user, file_id):
         """Remove users file records."""
-        file_obj = FileManagementCache.get_file(user, file_id)
-
-        if file_obj:
-            file_obj.delete()
-
-        return file_obj
+        pass
 
     def user_files(self):
         """Iterate through all cached files."""

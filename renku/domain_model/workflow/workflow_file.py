@@ -103,7 +103,7 @@ class WorkflowFilePlan(Plan):
     @property
     def unqualified_name(self) -> str:
         """Name of the plan as appears in the workflow file definition."""
-        return self.name.rsplit(".", maxsplit=1)[-1]
+        pass
 
     def assign_new_id(self, *, sequence: Optional[int] = None, **_) -> str:
         """Assign a new UUID or a deterministic."""

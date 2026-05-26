@@ -37,11 +37,7 @@ def _mergetool(local: Path, remote: Path, base: Path) -> None:
         remote(Path): The file to merge from the remote branch.
         base(Path): Path to common base of branches to be merged.
     """
-    from renku.infrastructure.git_merger import GitMerger
-
-    merger = GitMerger()
-
-    merger.merge(local, remote, base)
+    pass
 
 
 def mergetool_install_command():

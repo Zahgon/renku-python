@@ -102,12 +102,12 @@ class S3Provider(ProviderApi, StorageProviderInterface, AddProviderInterface):
     @property
     def bucket(self) -> str:
         """Return S3 bucket name."""
-        return self._bucket
+        pass
 
     @property
     def endpoint(self) -> str:
         """Return S3 bucket endpoint."""
-        return self._endpoint
+        pass
 
     def on_create(self, dataset: "Dataset") -> None:
         """Hook to perform provider-specific actions on a newly-created dataset."""

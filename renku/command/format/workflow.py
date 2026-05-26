@@ -31,18 +31,9 @@ def tabular(workflows, *, columns=None):
     Returns:
         Workflows in tabular format.
     """
-    if not columns:
-        columns = "id,name,keywords"
-
-    _create_workflow_short_description(workflows)
-
-    return tabulate(collection=workflows, columns=columns, columns_mapping=WORKFLOW_COLUMNS)
+    pass
 
 
-def _create_workflow_short_description(workflows):
-    for workflow in workflows:
-        lines = textwrap.wrap(workflow.description, width=64, max_lines=5) if workflow.description else []
-        workflow.short_description = "\n".join(lines)
 
 
 def jsonld(workflows, **kwargs):
@@ -54,10 +45,7 @@ def jsonld(workflows, **kwargs):
     Returns:
         JSON-LD string of workflows.
     """
-    from renku.command.schema.plan import PlanSchema
-
-    data = [PlanSchema().dump(workflow) for workflow in workflows]
-    return dumps(data, indent=2)
+    pass
 
 
 def json(workflows, **kwargs):

@@ -30,7 +30,7 @@ class RequireMigration(Command):
 
     def _pre_hook(self, builder: Command, context: dict, *args, **kwargs) -> None:
         """Check if migration is necessary."""
-        check_for_migration()
+        pass
 
     @check_finalized
     def build(self) -> Command:

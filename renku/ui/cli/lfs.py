@@ -128,27 +128,14 @@ def clean(paths):
 @click.argument("paths", type=click.Path(exists=True, dir_okay=True), nargs=-1, required=True)
 def check_lfs_hook(paths):
     """Check specified paths are tracked in external storage."""
-    from renku.command.lfs import check_lfs_hook_command
-
-    paths = check_lfs_hook_command().build().execute(paths=paths).output
-    if paths:
-        click.echo(os.linesep.join(paths))
-        exit(1)
+    pass
 
 
 @lfs.command()
 @click.option("--all", is_flag=True, help="Include all branches.")
 def check(all):
     """Check if large files are committed to Git history."""
-    from renku.command.lfs import check_lfs_command
-
-    files = check_lfs_command().build().execute(everything=all).output
-    if files:
-        message = WARNING + "Git history contains large files\n\t" + "\n\t".join(files)
-        click.echo(message)
-        exit(1)
-    else:
-        click.secho("OK", fg=color.GREEN)
+    pass
 
 
 @lfs.command()

@@ -122,11 +122,7 @@ class DatasetAddRequest_2_1(AsyncSchema, DatasetNameSchema_2_1, RemoteRepository
     @post_load()
     def check_files(self, data, **_):
         """Check serialized file list."""
-        for _file in data["files"]:
-            if "file_id" in _file and "file_path" in _file:
-                raise ValidationError("invalid reference found: use either `file_id` or `file_path`")
-
-        return data
+        pass
 
 
 class DatasetAddResponse_2_1(DatasetNameSchema_2_1, RenkuSyncSchema):
@@ -223,10 +219,4 @@ class DatasetUnlinkRequest_2_1(AsyncSchema, DatasetNameSchema_2_1, RemoteReposit
     @post_load()
     def check_filters(self, data, **_):
         """Check filters."""
-        include_filter = data.get("include_filters")
-        exclude_filter = data.get("exclude_filters")
-
-        if not include_filter and not exclude_filter:
-            raise ValidationError("one of the filters must be specified")
-
-        return data
+        pass

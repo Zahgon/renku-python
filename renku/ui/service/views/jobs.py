@@ -47,19 +47,7 @@ def list_jobs(user_data, cache):
       tags:
         - jobs
     """
-    user = cache.ensure_user(user_data)
-
-    jobs = []
-    for job in cache.get_jobs(user):
-        try:
-            if job.project_id:
-                job.project = cache.get_project(user, job.project_id)
-        except IntermittentProjectIdError:
-            continue
-
-        jobs.append(job)
-
-    return result_response(JobListResponseRPC(), {"jobs": jobs})
+    pass
 
 
 @jobs_blueprint.route("/jobs/<job_id>", methods=["GET"], provide_automatic_options=False, versions=ALL_VERSIONS)
@@ -87,15 +75,4 @@ def job_details(user_data, cache, job_id):
       tags:
         - jobs
     """
-    user = cache.ensure_user(user_data)
-    job = cache.get_job(user, job_id)
-
-    if not job or not job.project_id:
-        return result_response(JobDetailsResponseRPC(), None)
-
-    try:
-        job.project = cache.get_project(user, job.project_id)
-    except IntermittentProjectIdError:
-        pass
-
-    return result_response(JobDetailsResponseRPC(), job)
+    pass

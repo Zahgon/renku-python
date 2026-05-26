@@ -42,12 +42,7 @@ def _check_lfs(everything: bool = False):
     Returns:
         List of large files.
     """
-    files = check_lfs_migrate_info(everything)
-
-    if files:
-        communication.warn("Git history contains large files\n\t" + "\n\t".join(files))
-
-    return files
+    pass
 
 
 def check_lfs_command():
@@ -62,7 +57,7 @@ def _fix_lfs(paths: List[str]):
     Args:
         paths(List[str]): Paths to migrate to LFS.
     """
-    migrate_files_to_lfs(paths)
+    pass
 
 
 def fix_lfs_command():
@@ -84,7 +79,7 @@ def _pull(paths: List[str]):
     Args:
         paths(List[str]): Paths to pull from LFS.
     """
-    pull_paths_from_storage(project_context.repository, *paths)
+    pass
 
 
 def pull_command():
@@ -99,19 +94,7 @@ def _clean(paths: List[str]):
     Args:
         paths:List[str]: Paths to turn back to pointer files.
     """
-    untracked_paths, local_only_paths = clean_storage_cache(*paths)
-
-    if untracked_paths:
-        communication.warn(
-            "These paths were ignored as they are not tracked"
-            + " in git LFS:\n\t{}\n".format("\n\t".join(untracked_paths))
-        )
-
-    if local_only_paths:
-        communication.warn(
-            "These paths were ignored as they are not pushed to "
-            + "a remote with git LFS:\n\t{}\n".format("\n\t".join(local_only_paths))
-        )
+    pass
 
 
 def clean_command():
@@ -129,9 +112,9 @@ def _check_lfs_hook(paths: List[str]):
     Returns:
         List of files that should be in LFS.
     """
-    return check_requires_tracking(*paths)
+    pass
 
 
 def check_lfs_hook_command():
     """Command to pull the specified paths from external storage."""
-    return Command().command(_check_lfs_hook)
+    pass

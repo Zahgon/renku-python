@@ -129,19 +129,9 @@ class GitURL:
     @property
     def instance_url(self):
         """Get the url of the git instance."""
-        url = urlparse(self.href)
-
-        path = self.path.split(self.owner, 1)[0]
-        url = url._replace(path=path)
-
-        return url.geturl()
+        pass
 
     @property
     def image(self):
         """Return image name."""
-        img = self.hostname
-        if self.owner:
-            img += "/" + self.owner
-        if self.name:
-            img += "/" + self.name
-        return img
+        pass

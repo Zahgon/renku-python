@@ -99,7 +99,7 @@ def is_valid_git_repository(repository: Optional["Repository"]) -> bool:
         bool: Whether this is a valid Git repository.
 
     """
-    return repository is not None and repository.head.is_valid()
+    pass
 
 
 def get_hook_path(path: Path, name: str) -> Path:
@@ -284,9 +284,7 @@ def get_committer_agent(commit: "Commit") -> "SoftwareAgent":
     Returns:
         SoftwareAgent: The agent responsible for the commit.
     """
-    from renku.domain_model.provenance.agent import SoftwareAgent
-
-    return SoftwareAgent(id=commit.committer.email, name=commit.committer.name)
+    pass
 
 
 def get_git_user(repository: Optional["Repository"]) -> Optional["Person"]:
@@ -480,40 +478,7 @@ def commit_changes(*paths: Union[Path, str], repository: "Repository", message=N
     Returns:
         List of paths that were committed.
     """
-    if len(paths) == 0:
-        return []
-
-    try:
-        staged_files = {c.a_path for c in repository.staged_changes} if repository.head.is_valid() else set()
-        path_to_save = set(paths) - staged_files
-        repository.add(*path_to_save)
-        saved_paths = [c.b_path for c in repository.staged_changes]
-
-        if saved_paths:
-            if not message:
-                # Show saved files in message
-                max_line_len = 100
-                max_total_len = 100000
-                message = "Saved changes to: "
-                paths_with_lens = cast(
-                    List[Tuple[str, int]],
-                    reduce(
-                        lambda c, x: c + [(x, c[-1][1] + len(x))],
-                        saved_paths,
-                        cast(List[Tuple[Optional[str], int]], [(None, len(message))]),
-                    )[1:],
-                )
-                # limit first line to max_len characters
-                message += " ".join(p if l < max_line_len else "\n\t" + p for p, l in paths_with_lens)
-
-                if len(message) > max_total_len:
-                    message = message[: max_total_len - 3] + "..."
-
-            repository.commit(message)
-    except errors.GitCommandError as e:
-        raise errors.GitError("Cannot commit changes") from e
-    else:
-        return saved_paths
+    pass
 
 
 def push_changes(repository: "Repository", remote: Optional[str] = None, reset: bool = True) -> str:

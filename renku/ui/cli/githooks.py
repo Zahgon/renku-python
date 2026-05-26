@@ -86,7 +86,4 @@ def install(force):
 @githooks.command()
 def uninstall():
     """Uninstall Git hooks."""
-    from renku.command.githooks import uninstall_githooks_command
-
-    uninstall_githooks_command().build().execute()
-    click.secho("OK", fg=color.GREEN)
+    pass

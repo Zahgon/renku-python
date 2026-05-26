@@ -58,19 +58,13 @@ class ProjectManagementCache(BaseCache):
     @staticmethod
     def get_projects(user):
         """Get all user cache projects."""
-        return Project.query(Project.user_id == user.user_id)
+        pass
 
     @staticmethod
     def invalidate_project(user, project_id):
         """Remove user project record."""
-        project_obj = ProjectManagementCache.get_project(user, project_id)
-
-        if project_obj:
-            project_obj.purge()
-
-        return project_obj
+        pass
 
     def user_projects(self):
         """Iterate through all cached projects."""
-        for user in User.all():
-            yield user, self.get_projects(user)
+        pass

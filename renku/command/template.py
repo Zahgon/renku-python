@@ -57,4 +57,4 @@ def update_template_command():
 
 def validate_templates_command():
     """Command to validate a template repository."""
-    return Command().command(validate_templates)
+    pass

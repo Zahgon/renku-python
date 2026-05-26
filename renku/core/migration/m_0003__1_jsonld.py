@@ -152,111 +152,27 @@ def _apply_on_the_fly_jsonld_migrations(
 
 def _migrate_dataset_schema(data):
     """Migrate from old dataset formats."""
-    if "authors" not in data:
-        return
-
-    data["@context"]["creator"] = data["@context"].pop("authors", {"@container": "list"})
-
-    data["creator"] = data.pop("authors", {})
-
-    files = data.get("files", [])
-
-    if isinstance(files, dict):
-        files = files.values()
-    for file_ in files:
-        file_["creator"] = file_.pop("authors", {})
-
-    return data
+    pass
 
 
 def _migrate_absolute_paths(data):
     """Migrate dataset paths to use relative path."""
-    raw_path = data.get("path", ".")
-    path = Path(raw_path)
-
-    if path.is_absolute():
-        try:
-            data["path"] = str(path.relative_to(os.getcwd()))
-        except ValueError:
-            elements = raw_path.split("/")
-            index = elements.index(".renku")
-            data["path"] = str(Path("/".join(elements[index:])))
-
-    files = data.get("files", [])
-
-    if isinstance(files, dict):
-        files = list(files.values())
-
-    for file_ in files:
-        path = Path(file_.get("path"), ".")
-        if path.is_absolute():
-            file_["path"] = str(path.relative_to(os.getcwd()))
-    data["files"] = files
-    return data
+    pass
 
 
 def _migrate_doi_identifier(data):
     """If the dataset _id is doi, make it a UUID."""
-    from renku.core.util.doi import is_doi
-    from renku.core.util.util import is_uuid
-
-    _id = data.get("_id", "")
-    identifier = data.get("identifier", "")
-
-    if not is_uuid(_id):
-        if not is_uuid(identifier):
-            possible_identifier = Path(identifier).name
-            if not is_uuid(possible_identifier):
-                data["identifier"] = str(uuid.uuid4())
-            else:
-                data["identifier"] = possible_identifier
-        if is_doi(data.get("_id", "")):
-            data["same_as"] = {"@type": ["schema:URL"], "url": data["_id"]}
-            if data.get("@context"):
-                data["@context"].setdefault(
-                    "same_as",
-                    {
-                        "@id": "schema:sameAs",
-                        "@type": "schema:URL",
-                        "@context": {"@version": "1.1", "url": "schema:url", "schema": "http://schema.org/"},
-                    },
-                )
-        data["_id"] = data["identifier"]
-    return data
+    pass
 
 
 def _migrate_same_as_structure(data):
     """Changes sameAs string to schema:URL object."""
-    same_as = data.get("same_as")
-
-    if same_as and isinstance(same_as, str):
-        data["same_as"] = {"@type": ["schema:URL"], "url": same_as}
-
-        if data.get("@context"):
-            data["@context"].setdefault(
-                "same_as",
-                {
-                    "@id": "schema:sameAs",
-                    "@type": "schema:URL",
-                    "@context": {"@version": "1.1", "url": "schema:url", "schema": "http://schema.org/"},
-                },
-            )
-
-    return data
+    pass
 
 
 def _migrate_dataset_file_id(data):
     """Ensure dataset files have a fully qualified url as id."""
-    host = "localhost"
-    host = project_context.remote.host or host
-    host = os.environ.get("RENKU_DOMAIN") or host
-
-    files = data.get("files", [])
-    for file_ in files:
-        if not file_["_id"].startswith("http"):
-            file_["_id"] = "https://{host}/{id}".format(host=host, id=file_["_id"])
-
-    return data
+    pass
 
 
 def _migrate_types(data):

@@ -151,25 +151,9 @@ class ExecutionGraph:
     @property
     def cycles(self):
         """Get potential cycles in execution graph."""
-        return list(simple_cycles(self.graph))
+        pass
 
     @property
     def workflow_graph(self) -> nx.DiGraph:
         """Return a subgraph with only workflows and their dependencies."""
-        workflow_graph = nx.DiGraph()
-
-        for node in self.graph.nodes:
-            if not isinstance(node, parameter.CommandInput):
-                if isinstance(node, (composite_plan.CompositePlan, plan.Plan)):
-                    workflow_graph.add_node(node)
-                continue
-
-            intermediate_predecessor = next(self.graph.predecessors(node), None)
-            if intermediate_predecessor is None:
-                continue
-
-            target = next(self.graph.successors(node), None)
-            source = next(self.graph.predecessors(intermediate_predecessor), None)
-            workflow_graph.add_edge(source, target)
-
-        return workflow_graph
+        pass

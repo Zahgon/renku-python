@@ -57,11 +57,7 @@ class TemplatesSource:
     @property
     def templates(self) -> List["Template"]:
         """Return list of templates."""
-        for template in self.manifest.templates:
-            template.templates_source = self
-            template.validate(skip_files=False)
-
-        return self.manifest.templates
+        pass
 
     def is_update_available(
         self, id: str, reference: Optional[str], version: Optional[str]
@@ -127,28 +123,7 @@ class TemplatesManifest:
     @property
     def templates(self) -> List["Template"]:
         """Return list of available templates info in the manifest."""
-        if self._templates is None:
-            self._templates = [
-                Template(
-                    id=cast(str, t.get("id") or t.get("folder")),
-                    aliases=t.get("aliases", []),
-                    name=cast(str, t.get("name")),
-                    description=cast(str, t.get("description")),
-                    parameters=cast(Dict[str, Dict[str, Any]], t.get("variables") or t.get("parameters")),
-                    icon=cast(str, t.get("icon")),
-                    ssh_supported=t.get("ssh_supported", False),
-                    immutable_files=t.get("immutable_template_files", []),
-                    allow_update=t.get("allow_template_update", True),
-                    source=None,
-                    reference=None,
-                    version=None,
-                    path=None,
-                    templates_source=None,
-                )
-                for t in self._content
-            ]
-
-        return self._templates
+        pass
 
     def get_raw_content(self) -> List[Dict]:
         """Return raw manifest file content."""
@@ -256,16 +231,12 @@ class Template:
     @property
     def templates_source(self) -> Optional[TemplatesSource]:
         """Return template's source."""
-        return self._templates_source
+        pass
 
     @templates_source.setter
     def templates_source(self, templates_source: TemplatesSource):
         """Set templates source for this template."""
-        self._templates_source = templates_source
-        self.source = templates_source.source
-        self.reference = templates_source.reference
-        self.version = templates_source.version
-        self.path = templates_source.path / self.id
+        pass
 
     def get_all_references(self) -> List[str]:
         """Return all available references for the template."""
@@ -451,9 +422,7 @@ class TemplateParameter:
     @property
     def has_default(self) -> bool:
         """Return True if a default value is set."""
-        # NOTE: ``None`` cannot be used as the default value, but it's ok since no variable type accepts it, and it's
-        # not a valid value anyway
-        return self.default is not None
+        pass
 
     def validate(self, raise_errors: bool = True) -> List[str]:
         """Validate manifest content."""
@@ -577,12 +546,12 @@ class TemplateMetadata:
     @property
     def source(self):
         """Template source."""
-        return self.metadata.get("__template_source__")
+        pass
 
     @property
     def reference(self):
         """Template reference."""
-        return self.metadata.get("__template_ref__")
+        pass
 
     @property
     def version(self):
@@ -592,12 +561,12 @@ class TemplateMetadata:
     @property
     def id(self):
         """Template id."""
-        return self.metadata.get("__template_id__")
+        pass
 
     @property
     def allow_update(self) -> bool:
         """Is template updatable."""
-        return self.metadata.get("__automated_update__", True)
+        pass
 
     def update(self, template: Template):
         """Update metadata from a template."""

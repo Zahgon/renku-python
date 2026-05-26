@@ -52,15 +52,7 @@ class RemoteProject:
     @property
     def remote_url(self):
         """Construct project metadata remote path."""
-        url = urlparse(self.git_url)
-
-        if url.scheme not in ("http", "https"):
-            return url
-
-        if not url.netloc:
-            raise ValueError("netloc unknown")
-
-        return url
+        pass
 
     @contextmanager
     def remote(self):

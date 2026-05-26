@@ -38,7 +38,7 @@ class DeleteFileChunksCtrl(ServiceCtrl, RenkuOperationMixin):
     @property
     def context(self):
         """Controller operation context."""
-        return self.ctx
+        pass
 
     def delete_chunks(self):
         """Delete chunks from a chunked upload."""

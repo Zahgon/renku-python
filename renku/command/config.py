@@ -35,10 +35,7 @@ def _split_section_and_key(key):
     Returns:
         Tuple of "renku" and the supplied key.
     """
-    parts = key.split(".")
-    if len(parts) > 1:
-        return f"{parts[0]}", ".".join(parts[1:])
-    return "renku", key
+    pass
 
 
 @validate_call(config=ConfigDict(arbitrary_types_allowed=True))
@@ -52,11 +49,7 @@ def _update_multiple_config(
         global_only(bool): Whether to only update global config (Default value = False).
         commit_message(Optional[str]): Commit message for change (Default value = None).
     """
-    for k, v in values.items():
-        if v is not None:
-            _update_config(k, value=v, global_only=global_only)
-        else:
-            _update_config(k, remove=True, global_only=global_only)
+    pass
 
 
 def update_multiple_config():
@@ -92,12 +85,7 @@ def _update_config(
     Returns:
         The modified/removed value.
     """
-    section, section_key = _split_section_and_key(key)
-    if remove:
-        remove_value(section, section_key, global_only=global_only)
-    else:
-        set_value(section, section_key, value, global_only=global_only)
-    return value
+    pass
 
 
 def update_config():
@@ -123,14 +111,7 @@ def _read_config(key: Optional[str], config_filter: ConfigFilter = ConfigFilter.
     Returns:
         String or dictionary containing configuration values.
     """
-    if key:
-        section, section_key = _split_section_and_key(key)
-        value = get_value(section, section_key, config_filter=config_filter)
-        if value is None:
-            raise errors.ParameterError(f"Key '{key}' not found.")
-        return value
-
-    return get_config(config_filter=config_filter, as_string=as_string)
+    pass
 
 
 def read_config():

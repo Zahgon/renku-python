@@ -37,51 +37,12 @@ SERVICE_COMPONENT_TAGS = ["api", "worker"]
 
 def run_api(addr="0.0.0.0", port=8080, timeout=600):
     """Run service JSON-RPC API."""
-    from gunicorn.app.wsgiapp import run
-
-    svc_num_workers = os.getenv("RENKU_SVC_NUM_WORKERS", "1")
-    svc_num_threads = os.getenv("RENKU_SVC_NUM_THREADS", "2")
-
-    svc_timeout = int(os.getenv("REQUEST_TIMEOUT", timeout))
-
-    loading_opt = "--preload"
-
-    sys.argv = [
-        "gunicorn",
-        "renku.ui.service.entrypoint:app",
-        loading_opt,
-        "-c",
-        "gunicorn.conf.py",
-        "-b",
-        f"{addr}:{port}",
-        "--timeout",
-        f"{svc_timeout}",
-        "--workers",
-        svc_num_workers,
-        "--worker-class",
-        "gthread",
-        "--threads",
-        svc_num_threads,
-        "--log-level",
-        "debug",
-    ]
-
-    sys.exit(run())
+    pass
 
 
 def run_worker(queues):
     """Run service workers."""
-    from renku.ui.service.jobs.queues import QUEUES
-    from renku.ui.service.worker import start_worker
-
-    if not queues:
-        queues = os.getenv("RENKU_SVC_WORKER_QUEUES", "")
-        queues = [queue_name.strip() for queue_name in queues.strip().split(",") if queue_name.strip()]
-
-        if not queues:
-            queues = QUEUES
-
-    start_worker(queues)
+    pass
 
 
 def check_cmdline(cmdline, include=None):
@@ -156,19 +117,7 @@ def list_renku_processes(include=None):
 
 def read_logs(log_file, follow=True, output_all=False):
     """Read logs file. Supports following logs in realtime."""
-    if follow and not output_all:
-        log_file.seek(0, os.SEEK_END)
-
-    while True:
-        line = log_file.readline()
-        if not line and follow:
-            time.sleep(0.1)
-            continue
-
-        if not line and not follow:
-            return
-
-        yield line
+    pass
 
 
 @click.group()
@@ -233,32 +182,21 @@ def service(ctx, env):
 )
 def api_start(addr, port, timeout):
     """Start service JSON-RPC API in active shell session."""
-    run_api(addr, port, timeout)
+    pass
 
 
 @service.command(name="worker")
 @click.option("-q", "--queue", multiple=True)
 def worker_start(queue):
     """Start service worker in active shell session. By default it listens on all queues."""
-    run_worker([q.strip() for q in queue if q])
+    pass
 
 
 @service.command(name="ps")
 @click.pass_context
 def ps(ctx):
     """Check status of running services."""
-    from renku.core.util.tabulate import tabulate
-
-    processes = list_renku_processes()
-    headers = [{k.upper(): v for k, v in rec.items()} for rec in processes]
-
-    output = tabulate(processes, headers=headers)
-
-    if not processes:
-        click.echo("Renku service components are down.")
-        ctx.exit()
-
-    click.echo(output)
+    pass
 
 
 @service.command(name="up")
@@ -267,95 +205,19 @@ def ps(ctx):
 @click.pass_context
 def all_start(ctx, daemon, runtime_dir):
     """Start all service components."""
-    from circus import get_arbiter
-
-    from renku.core.util.contexts import chdir
-
-    services = [
-        {
-            "name": "RenkuCoreService",
-            "cmd": "renku",
-            "args": ["service", "api"],
-            "numprocesses": 1,
-            "env": os.environ.copy(),
-            "shell": True,
-        },
-        {
-            "name": "RenkuCoreWorker",
-            "cmd": "renku",
-            "args": ["service", "worker"],
-            "numprocesses": 1,
-            "env": os.environ.copy(),
-            "shell": True,
-        },
-    ]
-
-    def launch_arbiter(arbiter):
-        """Helper for launching arbiter process."""
-        with chdir(runtime_dir):
-            try:
-                arbiter.start()
-            finally:
-                arbiter.stop()
-
-    if not daemon:
-        launch_arbiter(get_arbiter(services))
-        ctx.exit()
-
-    # NOTE: If we are running in daemon mode, the runtime directory is generated is OS /tmp directory.
-    # Since in this case daemon is long running process we don't want to pollute user space.
-    if not runtime_dir or runtime_dir == ".":
-        runtime_dir = tempfile.mkdtemp()
-
-    os.environ["CACHE_DIR"] = runtime_dir
-    click.echo(f"Using runtime directory: {runtime_dir}")
-
-    log_stdout = Path(runtime_dir) / RENKU_DAEMON_LOG_FILE
-    log_stderr = Path(runtime_dir) / RENKU_DAEMON_ERR_FILE
-
-    subprocess.Popen(
-        ["renku", "service", "up", "--runtime-dir", runtime_dir],
-        stdout=log_stdout.open(mode="w"),
-        stderr=log_stderr.open(mode="w"),
-        start_new_session=True,
-    )
-
-    click.secho("OK", fg=color.GREEN)
+    pass
 
 
 @service.command(name="down")
 def all_stop():
     """Stop all service components."""
-    # NOTE: We include `renku service up` because that process contains the arbiter and watcher.
-    processes = list_renku_processes(["up"])
-
-    for proc in processes:
-        click.echo(f"Shutting down [{proc['pid']}] `{proc['cmdline']}`")
-        try:
-            os.kill(proc["pid"], signal.SIGKILL)
-        except ProcessLookupError:
-            click.echo(f"Process [{proc['pid']}] `{proc['cmdline']}` not found - skipping")
-            continue
-
-    if processes:
-        click.secho("OK", fg=color.GREEN)
-    else:
-        click.echo("Nothing to shut down.")
+    pass
 
 
 @service.command(name="restart")
 def all_restart():
     """Restart all running service components."""
-    processes = list_renku_processes()
-
-    for proc in processes:
-        click.echo(f"Restarting `{proc['cmdline']}`")
-        os.kill(proc["pid"], signal.SIGKILL)
-
-    if processes:
-        click.secho("OK", fg=color.GREEN)
-    else:
-        click.echo("Nothing to restart.")
+    pass
 
 
 @service.command(name="logs")
@@ -367,29 +229,10 @@ def all_restart():
 @click.pass_context
 def all_logs(ctx, follow, output_all, errors):
     """Check logs of all running daemonized service components."""
-    processes = list_renku_processes(["up"])
-
-    if not processes:
-        click.echo("Daemonized component processes are not running.\nStart them with `renku service up --daemon`")
-        ctx.exit()
-
-    for proc in processes:
-        if "cmdline" in proc and "up" in proc["cmdline"]:
-            runtime_dir = Path(proc["cmdline"].split("--runtime-dir")[-1].strip())
-
-            stream = runtime_dir / RENKU_DAEMON_LOG_FILE
-            if errors:
-                stream = runtime_dir / RENKU_DAEMON_ERR_FILE
-
-            for line in read_logs(stream.open(mode="r"), follow=follow, output_all=output_all):
-                click.echo(line)
+    pass
 
 
 @service.command(name="apispec")
 def apispec():
     """Return the api spec."""
-    from renku.ui.service.entrypoint import app
-    from renku.ui.service.views.apispec import get_apispec
-
-    with app.test_request_context():
-        click.echo(get_apispec(app).to_yaml())
+    pass

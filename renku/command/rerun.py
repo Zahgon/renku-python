@@ -60,20 +60,4 @@ def _rerun(
         config (str): Path to configuration for the workflow provider.
         activity_gateway (IActivityGateway): Injected activity gateway.
     """
-
-    sources = sources or []
-    sources = get_relative_paths(base=project_context.path, paths=sources)
-    paths = paths or []
-    paths = get_relative_paths(base=project_context.path, paths=paths)
-
-    activities = list(get_activities_until_paths(paths, sources, activity_gateway=activity_gateway))
-
-    if len(activities) == 0:
-        raise errors.NothingToExecuteError()
-
-    activities = sort_activities(activities)
-    if dry_run:
-        return activities, set(sources)
-
-    graph = ExecutionGraph([a.plan_with_values for a in activities], virtual_links=True)
-    execute_workflow_graph(dag=graph.workflow_graph, provider=provider, config=config)
+    pass

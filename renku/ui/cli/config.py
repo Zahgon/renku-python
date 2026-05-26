@@ -188,10 +188,7 @@ def set_(key, value, global_only):
 
     KEY is of the form <group>.<entry>, e.g. 'interactive.default_url'.
     """
-    from renku.command.config import update_config
-
-    update_config().build().execute(key, value=value, global_only=global_only)
-    click.secho("OK", fg=color.GREEN)
+    pass
 
 
 @config.command()

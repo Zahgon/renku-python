@@ -1256,18 +1256,12 @@ def pull_cloud_storage(slug: str, location: Optional[Path] = None) -> None:
 
 def store_dataset_data_location(dataset: Dataset, location: Optional[Path]) -> None:
     """Store data location for a dataset in the config file."""
-    section = "dataset-locations"
-    key = dataset.slug
-
-    if not location:
-        remove_value(section=section, key=key)
-    else:
-        set_value(section=section, key=key, value=get_absolute_path(location))
+    pass
 
 
 def read_dataset_data_location(dataset: Dataset) -> Optional[str]:
     """Read data location for a dataset in the config file."""
-    return get_value(section="dataset-locations", key=dataset.slug, config_filter=ConfigFilter.LOCAL_ONLY)
+    pass
 
 
 @validate_call(config=ConfigDict(arbitrary_types_allowed=True))

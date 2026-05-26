@@ -62,7 +62,7 @@ def session_stop_command():
 
 def session_open_command():
     """Open a running interactive session."""
-    return Command().command(session_open).with_database(write=False)
+    pass
 
 
 def ssh_setup_command():
@@ -77,4 +77,4 @@ def session_pause_command():
 
 def session_resume_command():
     """Resume a paused session."""
-    return Command().command(session_resume).with_database(write=False)
+    pass

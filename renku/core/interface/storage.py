@@ -87,7 +87,7 @@ class IStorage(abc.ABC):
     @property
     def storage_scheme(self) -> str:
         """Storage's URI scheme."""
-        return self._storage_scheme
+        pass
 
     @abc.abstractmethod
     def download(self, uri: str, destination: Union[Path, str]) -> None:

@@ -88,7 +88,7 @@ class AbstractPlan(Persistent, ABC):
     @property
     def deleted(self) -> bool:
         """True if plan is deleted."""
-        return self.date_removed is not None
+        pass
 
     @staticmethod
     def generate_id(*, uuid: Optional[str] = None, **_) -> str:
@@ -228,7 +228,7 @@ class Plan(AbstractPlan):
     @property
     def keywords_csv(self) -> str:
         """Comma-separated list of keywords associated with workflow."""
-        return ", ".join(self.keywords)
+        pass
 
     def is_equal_to(self, other: "Plan") -> bool:
         """Return true if plan hasn't changed from the other plan."""
@@ -296,9 +296,7 @@ class Plan(AbstractPlan):
 
     def get_parameter_by_id(self, parameter_id: str) -> Optional[CommandParameterBase]:
         """Get a parameter on this plan by id."""
-        return next(
-            (p for p in self.inputs + self.outputs + self.parameters if parameter_id == p.id), None  # type: ignore
-        )
+        pass
 
     def find_parameter_workflow(self, parameter: CommandParameterBase) -> Optional["Plan"]:
         """Return the workflow a parameter belongs to."""

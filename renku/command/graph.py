@@ -68,24 +68,7 @@ def export_graph(
     Returns:
         Renku metadata as string.
     """
-
-    format = format.lower()
-
-    if revision_or_range:
-        graph = get_graph_for_revision(revision_or_range=revision_or_range)
-    else:
-        graph = get_graph_for_all_objects()
-
-    # NOTE: rewrite ids for current environment
-    host = get_host()
-
-    for node in graph:
-        update_nested_node_host(node, host)
-
-    if strict:
-        _validate_graph(json.dumps(graph, indent=2), "json-ld")
-
-    return GraphViewModel(graph)
+    pass
 
 
 def update_nested_node_host(node: Dict, host: str) -> None:
@@ -268,10 +251,3 @@ def get_activity_plan_ids(activity: Activity) -> Set[str]:
     return plan_ids
 
 
-def _validate_graph(rdf_graph, format):
-    ref = importlib_resources.files("renku.data") / "shacl_shape.json"
-    with importlib_resources.as_file(ref) as shacl_path:
-        r, _, t = validate_graph(rdf_graph, shacl_path=shacl_path, format=format)
-
-    if not r:
-        raise errors.SHACLValidationError(f"{t}\nCouldn't export: Invalid Knowledge Graph data")

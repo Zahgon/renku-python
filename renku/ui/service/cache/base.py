@@ -57,32 +57,24 @@ class BaseCache:
 
     def set_record(self, name, key, value):
         """Insert a record to hash set."""
-        if isinstance(value, dict):
-            value = json.dumps(value)
-
-        self.cache.hset(name, key, value)
+        pass
 
     def invalidate_key(self, name, key):
         """Invalidate a cache `key` in users hash set."""
-        try:
-            self.cache.hdel(name, key)
-        except RedisError:
-            pass
+        pass
 
     def get_record(self, name, key):
         """Return record values from hash set."""
-        result = self.cache.hget(name, key)
-        if result:
-            return json.loads(result.decode("utf-8"))
+        pass
 
     def get_all_records(self, name):
         """Return all record values from hash set."""
-        return [json.loads(record.decode("utf-8")) for record in self.cache.hgetall(name).values()]
+        pass
 
     def scan_iter(self, pattern):
         """Scan keys to return all user cached elements."""
-        return self.cache.scan_iter(match=pattern)
+        pass
 
     def hash_table(self, hash_table):
         """Return hash table."""
-        return self.cache.hgetall(hash_table)
+        pass

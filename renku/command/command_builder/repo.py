@@ -66,17 +66,7 @@ class Commit(Command):
             builder(Command): The current ``CommandBuilder``.
             context(dict): The current context object.
         """
-        from renku.core.util.git import prepare_commit
-
-        if "stack" not in context:
-            raise ValueError("Commit builder needs a stack to be set.")
-
-        self.diff_before = prepare_commit(
-            repository=project_context.repository,
-            commit_only=self._commit_filter_paths,
-            skip_staging=self._skip_staging,
-            skip_dirty_checks=self._skip_dirty_checks,
-        )
+        pass
 
     def _post_hook(self, builder: Command, context: dict, result: CommandResult, *args, **kwargs):
         """Hook that commits changes.
@@ -86,25 +76,7 @@ class Commit(Command):
             context(dict): The current context object.
             result(CommandResult): The result of the command execution.
         """
-        from renku.core.util.git import finalize_commit
-
-        if result.error:
-            # TODO: Cleanup repo
-            return
-
-        try:
-            finalize_commit(
-                diff_before=self.diff_before,
-                repository=project_context.repository,
-                transaction_id=project_context.transaction_id,
-                commit_only=self._commit_filter_paths,
-                commit_empty=self._commit_if_empty,
-                raise_if_empty=self._raise_if_empty,
-                commit_message=self._message,
-                skip_staging=self._skip_staging,
-            )
-        except errors.RenkuException as e:
-            result.error = e
+        pass
 
     @check_finalized
     def build(self) -> Command:
@@ -149,10 +121,7 @@ class RequireClean(Command):
             builder(Command): Current ``CommandBuilder``.
             context(dict): Current context.
         """
-        if not project_context.has_context():
-            raise ValueError("Commit builder needs a ProjectContext to be set.")
-
-        ensure_clean(ignore_std_streams=not builder._track_std_streams)
+        pass
 
     @check_finalized
     def build(self) -> Command:
@@ -182,10 +151,7 @@ class RequireLogin(Command):
             builder(Command): Current ``CommandBuilder``.
             context(dict): Current context.
         """
-        if not project_context.has_context():
-            raise ValueError("RequireLogin builder needs a ProjectContext to be set.")
-
-        ensure_login()
+        pass
 
     @check_finalized
     def build(self) -> Command:
@@ -218,12 +184,7 @@ class Isolation(Command):
             builder(Command): Current ``CommandBuilder``.
             context(dict): Current context.
         """
-        from renku.core.git import prepare_worktree
-
-        if not project_context.has_context():
-            raise ValueError("Commit builder needs a ProjectContext to be set.")
-
-        _, self.isolation, self.path, self.branch_name = prepare_worktree(path=None, branch_name=None, commit=None)
+        pass
 
     def _post_hook(self, builder: Command, context: dict, result: CommandResult, *args, **kwargs):
         """Hook that commits changes.
@@ -232,20 +193,7 @@ class Isolation(Command):
             builder(Command): Current ``CommandBuilder``.
             context(dict): Current context.
         """
-        from renku.core.git import finalize_worktree
-
-        try:
-            finalize_worktree(
-                isolation=self.isolation,
-                path=self.path,
-                branch_name=self.branch_name,
-                delete=True,
-                new_branch=True,
-                exception=result.error,
-            )
-        except errors.RenkuException as e:
-            if not result.error:
-                result.error = e
+        pass
 
     @check_finalized
     def build(self) -> Command:

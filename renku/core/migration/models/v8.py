@@ -109,10 +109,7 @@ class DatasetSchemaV8(CreatorMixinSchemaV3, EntitySchemaV3):
     @pre_dump
     def fix_license(self, data, **kwargs):
         """Fix license to be a string."""
-        if isinstance(data.license, dict):
-            data.license = data.license.get("http://schema.org/url", "")
-
-        return data
+        pass
 
 
 def get_project_datasets():

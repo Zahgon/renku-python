@@ -40,7 +40,7 @@ class Persistent(persistent.Persistent):
     @property
     def immutable(self):
         """Return if object is immutable."""
-        return self._v_immutable
+        pass
 
     def freeze(self):
         """Set immutable property."""

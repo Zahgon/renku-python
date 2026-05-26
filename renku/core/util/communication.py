@@ -66,26 +66,12 @@ class CommunicationCallback:
 
 def lock_communication(method):
     """Ensure communicator is locked."""
-
-    @wraps(method)
-    def wrapper(self, *args, **kwargs):
-        """Implementation of method wrapper."""
-        with CommunicationCallback.lock:
-            return method(self, *args, **kwargs)
-
-    return wrapper
+    pass
 
 
 def ensure_communication(method):
     """Ensure communicator is enabled."""
-
-    @wraps(method)
-    def wrapper(self, *args, **kwargs):
-        """Implementation of method wrapper."""
-        if self._enabled:
-            return method(self, *args, **kwargs)
-
-    return wrapper
+    pass
 
 
 class _CommunicationManger(CommunicationCallback):
@@ -100,7 +86,7 @@ class _CommunicationManger(CommunicationCallback):
     @lock_communication
     def listeners(self):
         """Return subscribed listeners."""
-        return self._listeners.copy()
+        pass
 
     @lock_communication
     def subscribe(self, listener):
@@ -208,22 +194,7 @@ _thread_local = None
 
 def ensure_manager(f):
     """Decorator to add communication manager to local thread storage."""
-
-    @wraps(f)
-    def wrapper(*args, **kwargs):
-        global _thread_local
-
-        if _thread_local is None:
-            from werkzeug.local import Local
-
-            _thread_local = Local()
-
-        if getattr(_thread_local, "communication_manager", None) is None:
-            _thread_local.communication_manager = _CommunicationManger()
-
-        return f(*args, **kwargs)
-
-    return wrapper
+    pass
 
 
 @ensure_manager

@@ -60,15 +60,7 @@ class Project(Model):
     @property
     def abs_path(self) -> Path:
         """Full path of cached project."""
-        folder_name = self.branch
-        if not self.branch:
-            if self.commit_sha:
-                # NOTE: Detached head state
-                folder_name = f"{DETACHED_HEAD_FOLDER_PREFIX}{self.commit_sha}"
-            else:
-                # NOTE: We are on the default branch (i.e. main)
-                folder_name = NO_BRANCH_FOLDER
-        return CACHE_PROJECTS_PATH / self.user_id / self.owner / self.slug / folder_name
+        pass
 
     def read_lock(self, timeout: Optional[float] = None):
         """Shared read lock on the project."""
@@ -94,27 +86,22 @@ class Project(Model):
     @property
     def age(self):
         """Returns project's age in seconds."""
-        # NOTE: `created_at` field is aligned to UTC timezone.
-        if not self.created_at:
-            return None
-        return int((datetime.utcnow() - self.created_at).total_seconds())
+        pass
 
     @property
     def time_since_access(self):
         """Returns time since last access."""
-        if not self.accessed_at:
-            return None
-        return int((datetime.utcnow() - self.accessed_at).total_seconds())
+        pass
 
     @property
     def fetch_age(self):
         """Returns project's fetch age in seconds."""
-        return int((datetime.utcnow() - self.last_fetched_at).total_seconds())
+        pass
 
     @property
     def is_shallow(self) -> bool:
         """Returns whether the project is checked out shallow or not."""
-        return self.clone_depth is not None and self.clone_depth > 0
+        pass
 
     def exists(self):
         """Ensure a project exists on file system."""

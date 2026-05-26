@@ -58,36 +58,17 @@ class TemplatesCreateProjectCtrl(ServiceCtrl, RenkuOperationMixin):
     @property
     def context(self):
         """Controller context."""
-        return self.ctx
+        pass
 
     @property
     def default_metadata(self):
         """Default metadata for project creation."""
-
-        metadata = {
-            "__template_source__": self.ctx["template_git_url"],
-            "__template_ref__": self.ctx["ref"],
-            "__template_id__": self.ctx["identifier"],
-            "__namespace__": self.ctx["project_namespace"],
-            "__repository__": self.ctx["project_repository"],
-            "__sanitized_project_name__": self.ctx["project_name_stripped"],
-            "__project_slug__": self.ctx["project_slug"],
-            "__project_description__": self.ctx["project_description"],
-        }
-
-        cli_version = os.environ.get("RENKU_PROJECT_DEFAULT_CLI_VERSION") or __version__
-        if is_release(cli_version):
-            metadata["__renku_version__"] = cli_version
-
-        return metadata
+        pass
 
     @property
     def git_user(self) -> Dict[str, str]:
         """Extract git user from the user data."""
-        return {
-            "email": self.user_data["email"],
-            "name": self.user_data["fullname"],
-        }
+        pass
 
     def setup_new_project(self):
         """Setup new project for initialization."""

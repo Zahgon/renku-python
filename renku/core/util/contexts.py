@@ -67,9 +67,7 @@ def _wrap_path_or_stream(method, mode):
 
     def decorator(path_or_stream):
         """Open the path if needed."""
-        if isinstance(path_or_stream, (str, Path)):
-            return method(Path(path_or_stream).open(mode))
-        return method(path_or_stream)
+        pass
 
     return decorator
 
@@ -95,15 +93,7 @@ class Isolation(contextlib.ExitStack):
 @contextlib.contextmanager
 def measure(message="TOTAL"):
     """Measure execution time of enclosing code block."""
-    import time
-
-    start = time.time()
-    try:
-        yield
-    finally:
-        end = time.time()
-        total_seconds = float("%.2f" % (end - start))
-        print(f"{message}: {total_seconds} seconds")
+    pass
 
 
 @contextlib.contextmanager

@@ -56,29 +56,22 @@ class ActivityDownstreamRelation:
 
 def dump_activity(activity: Activity, catalog, cache) -> str:
     """Get storage token for an activity."""
-    return activity.id
+    pass
 
 
 def load_activity(token: str, catalog, cache) -> Activity:
     """Load activity from storage token."""
-    database = project_context.database
-    return database["activities"].get(token)
+    pass
 
 
 def dump_downstream_relations(relation: ActivityDownstreamRelation, catalog, cache):
     """Dump relation entry to database."""
-    btree = project_context.database["_downstream_relations"]
-
-    btree[relation.id] = relation
-
-    return relation.id
+    pass
 
 
 def load_downstream_relations(token, catalog, cache):
     """Load relation entry from database."""
-    btree = project_context.database["_downstream_relations"]
-
-    return btree[token]
+    pass
 
 
 def initialize_database(database):

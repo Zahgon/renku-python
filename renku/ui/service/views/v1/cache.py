@@ -58,9 +58,7 @@ def migrate_project_view_1_0(user_data, cache):
       tags:
         - cache
     """
-    ctrl = MigrateProjectCtrl(cache, user_data, dict(request.json))  # type: ignore
-    ctrl.RESPONSE_SERIALIZER = ProjectMigrateResponseRPC_1_0()  # type: ignore
-    return ctrl.to_response()
+    pass
 
 
 @handle_common_except
@@ -86,35 +84,7 @@ def migration_check_project_view_1_5(user_data, cache):
       tags:
         - cache
     """
-
-    from flask import jsonify
-
-    from renku.ui.service.serializers.rpc import JsonRPCResponse
-    from renku.ui.service.views.error_handlers import pretty_print_error
-
-    ctrl = MigrationsCheckCtrl(cache, user_data, dict(request.args), GitlabAPIProvider)
-
-    if "project_id" in ctrl.context:  # type: ignore
-        result = ctrl.execute_op()
-    else:
-        # NOTE: use quick flow but fallback to regular flow in case of unexpected exceptions
-        try:
-            result = ctrl._fast_op_without_cache()
-        except (AuthenticationError, ProjectNotFound):
-            raise
-        except BaseException:
-            result = ctrl.execute_op()
-
-    if isinstance(result.core_compatibility_status, Exception):
-        return jsonify(JsonRPCResponse().dump({"error": pretty_print_error(result.core_compatibility_status)}))
-
-    if isinstance(result.template_status, Exception):
-        return jsonify(JsonRPCResponse().dump({"error": pretty_print_error(result.template_status)}))
-
-    if isinstance(result.dockerfile_renku_status, Exception):
-        return jsonify(JsonRPCResponse().dump({"error": pretty_print_error(result.dockerfile_renku_status)}))
-
-    return result_response(ProjectMigrationCheckResponseRPC_1_5(), asdict(result))
+    pass
 
 
 def add_v1_specific_cache_endpoints(cache_blueprint):

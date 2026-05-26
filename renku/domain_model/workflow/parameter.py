@@ -130,8 +130,7 @@ class CommandParameterBase:
     @property
     def role(self) -> str:
         """Return a unique role for this parameter within its Plan."""
-        assert self.id, "Id is not set"
-        return PurePosixPath(self.id).name
+        pass
 
     @staticmethod
     def _get_equality_attributes() -> List[str]:
@@ -173,21 +172,17 @@ class CommandParameterBase:
     @property
     def actual_value(self):
         """Get the actual value to be used for execution."""
-        if getattr(self, "_v_actual_value_set", False):
-            return self._v_actual_value
-
-        return self.default_value
+        pass
 
     @actual_value.setter
     def actual_value(self, value):
         """Set the actual value to be used for execution."""
-        self._v_actual_value = value
-        self._v_actual_value_set = True
+        pass
 
     @property
     def actual_value_set(self):
         """Whether the actual_value on this parameter has been set at least once."""
-        return getattr(self, "_v_actual_value_set", False)
+        pass
 
     def _generate_name(self, base) -> str:
         return generate_parameter_name(parameter=self, kind=base)
@@ -486,21 +481,12 @@ class ParameterMapping(CommandParameterBase):
     @CommandParameterBase.actual_value.setter  # type: ignore
     def actual_value(self, value):
         """Set the actual value to be used for execution."""
-        self._v_actual_value = value
-        self._v_actual_value_set = True
-
-        for mapped_to in self.mapped_parameters:
-            if not mapped_to.actual_value_set:
-                mapped_to.actual_value = value
+        pass
 
     @property
     def leaf_parameters(self) -> Iterator[CommandParameterBase]:
         """Return leaf (non-Mapping) parameters contained by this Mapping."""
-        for mapped_to in self.mapped_parameters:
-            if isinstance(mapped_to, ParameterMapping):
-                yield from mapped_to.leaf_parameters
-            else:
-                yield mapped_to
+        pass
 
     def derive(self, plan_id: str) -> "ParameterMapping":
         """Create a new ``CommandParameter`` that is derived from self."""

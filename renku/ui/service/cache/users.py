@@ -48,4 +48,4 @@ class UserManagementCache(BaseCache):
     @staticmethod
     def get_users():
         """Get all users."""
-        return User.all()
+        pass

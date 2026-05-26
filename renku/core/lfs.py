@@ -85,15 +85,7 @@ def check_external_storage_wrapper(fn):
         ``errors.ExternalStorageNotInstalled``: If external storage isn't installed.
         ``errors.ExternalStorageDisabled``: If external storage isn't enabled.
     """
-
-    @functools.wraps(fn)
-    def wrapper(*args, **kwargs):
-        if not check_external_storage():
-            pass
-        else:
-            return fn(*args, **kwargs)
-
-    return wrapper
+    pass
 
 
 @functools.lru_cache

@@ -40,27 +40,12 @@ class ManifestTemplatesRequest(Schema):
     @pre_load
     def set_fields(self, data, **_):
         """Set `ref` field from `branch` if present and set template url."""
-        if "branch" in data and not data.get("ref"):
-            # Backward compatibility: branch and ref were both used. Let's keep branch as the exposed field
-            # even if internally it gets converted to "ref" later.
-            data["ref"] = data["branch"]
-            del data["branch"]
-        if "url" in data and not data.get("template_git_url"):
-            # needed for tests that share a fixture
-            data["template_git_url"] = data["url"]
-
-        return data
+        pass
 
     @validates("template_git_url")
     def validate_template_git_url(self, value):
         """Validates git url."""
-        if value:
-            try:
-                yagup.parse(value)
-            except InvalidURL as e:
-                raise UserRepoUrlInvalidError(e, "Invalid `template_git_url`")
-
-        return value
+        pass
 
 
 class TemplateParameterSchema(Schema):
@@ -100,30 +85,7 @@ class ProjectTemplateRequest(ManifestTemplatesRequest):
     @post_load()
     def add_required_fields(self, data, **kwargs):
         """Add necessary fields."""
-        if "template_git_url" in data and data["template_git_url"]:
-            data["template_git_url"] = normalize_git_url(data["template_git_url"])
-        project_name_stripped = normalize_to_ascii(data["project_name"])
-        project_name_stripped = normalize_git_url(project_name_stripped)
-        if len(project_name_stripped) == 0:
-            raise ValidationError("Project name contains only unsupported characters")
-        new_project_url = f"{data['project_repository']}/{data['project_namespace']}/{project_name_stripped}"
-        try:
-            _ = yagup.GitURL.parse(new_project_url)
-        except InvalidURL as e:
-            raise ValidationError(
-                "`project_repository`, `project_namespace` and `project_name` do not form a valid git url"
-            ) from e
-
-        project_slug = f"{data['project_namespace']}/{project_name_stripped}"
-        data["new_project_url"] = new_project_url
-        data["project_name_stripped"] = project_name_stripped
-        data["project_slug"] = project_slug
-
-        new_project_url_parsed = urlparse(new_project_url)
-        url = "oauth2:{}@{}".format(data["token"], new_project_url_parsed.netloc)
-        data["new_project_url_with_auth"] = new_project_url_parsed._replace(netloc=url).geturl()
-
-        return data
+        pass
 
 
 class ManifestTemplateSchema(Schema):

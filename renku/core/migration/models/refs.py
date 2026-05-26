@@ -48,24 +48,22 @@ class LinkReference:
         - it ends with ".lock", or
         - it contains a "@{" portion
         """
-        params = ("--allow-onelevel", name) if no_slashes else (name,)
-        return subprocess.run(("git", "check-ref-format") + params).returncode == 0
+        pass
 
     @name.validator
     def name_validator(self, attribute, value):
         """Validate reference name."""
-        if not self.check_ref_format(value):
-            raise errors.ParameterError(f'The reference name "{value}" is not valid.')
+        pass
 
     @property
     def path(self):
         """Return full reference path."""
-        return self.metadata_path / REFS / self.name
+        pass
 
     @property
     def reference(self):
         """Return the path we point to."""
-        return self.path.resolve()
+        pass
 
     def delete(self):
         """Delete the reference at the given path."""
@@ -81,14 +79,7 @@ class LinkReference:
     @classmethod
     def iter_items(cls, common_path=None):
         """Find all references in the repository."""
-        refs_path = path = project_context.metadata_path / REFS
-        if common_path:
-            path = path / common_path
-
-        for name in path.rglob("*"):
-            if name.is_dir():
-                continue
-            yield cls(metadata_path=project_context.metadata_path, name=str(name.relative_to(refs_path)))
+        pass
 
     @classmethod
     def create(cls, name, force=False):
@@ -105,7 +96,4 @@ class LinkReference:
 
     def rename(self, new_name, force=False):
         """Rename self to a new name."""
-        new_ref = self.create(name=new_name, force=force)
-        new_ref.set_reference(self.reference)
-        self.delete()
-        return new_ref
+        pass
